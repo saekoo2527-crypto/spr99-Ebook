@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPR99 WORLD — Company Profile &amp; Product Catalog</title>
+  <meta name="description" content="SPR99 WORLD — Support People Rich | Company Profile &amp; Product Catalog" />
+  <link rel="icon" href="assets/opt/logo-main.webp" />
+  <style>
+@font-face{font-family:'Cinzel';font-weight:400;font-display:swap;src:url('assets/fonts/cinzel-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Cinzel';font-weight:600;font-display:swap;src:url('assets/fonts/cinzel-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Cinzel';font-weight:700;font-display:swap;src:url('assets/fonts/cinzel-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Kanit';font-weight:200;font-display:swap;src:url('assets/fonts/kanit-thai-200-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'Kanit';font-weight:200;font-display:swap;src:url('assets/fonts/kanit-latin-200-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2122}
+@font-face{font-family:'Kanit';font-weight:300;font-display:swap;src:url('assets/fonts/kanit-thai-300-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'Kanit';font-weight:300;font-display:swap;src:url('assets/fonts/kanit-latin-300-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2122}
+@font-face{font-family:'Kanit';font-weight:400;font-display:swap;src:url('assets/fonts/kanit-thai-400-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'Kanit';font-weight:400;font-display:swap;src:url('assets/fonts/kanit-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2122}
+@font-face{font-family:'Kanit';font-weight:500;font-display:swap;src:url('assets/fonts/kanit-thai-500-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'Kanit';font-weight:500;font-display:swap;src:url('assets/fonts/kanit-latin-500-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2122}
+@font-face{font-family:'Kanit';font-weight:600;font-display:swap;src:url('assets/fonts/kanit-thai-600-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'Kanit';font-weight:600;font-display:swap;src:url('assets/fonts/kanit-latin-600-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2122}
+@font-face{font-family:'Kanit';font-weight:700;font-display:swap;src:url('assets/fonts/kanit-thai-700-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'Kanit';font-weight:700;font-display:swap;src:url('assets/fonts/kanit-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2122}
+:root{--plum:#3b0f54;--plum-dark:#230734;--plum-mid:#5b1d7d;--violet:#8a3ba4;--lav:#f6eefb;--line:#eadff4;
+  --gold:#c9a63c;--gold-lt:#f0dfa0;--gold-dk:#a8842a;--ink:#2a2230;--muted:#7a7186;--PW:595px;--PH:842px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Kanit',sans-serif;font-weight:300;color:var(--ink);background:#1a0727;overflow:hidden;display:flex;flex-direction:column;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+img{display:block}button{font-family:inherit}
+/* ===== VIEWER ===== */
+.backdrop{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse at 50% 42%,#ffffff 0%,#f1eaf7 45%,#d9c9e8 100%)}
+.backdrop::after{content:"";position:absolute;inset:0;opacity:.5;background:
+  radial-gradient(circle at 12% 88%,rgba(138,59,164,.20),transparent 34%),radial-gradient(circle at 90% 10%,rgba(212,175,55,.16),transparent 30%)}
+.topbar{position:relative;z-index:30;height:48px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 18px;
+  background:linear-gradient(90deg,#2a0a3f,#3b0f54);border-bottom:1px solid rgba(212,175,55,.35);color:#fff;font-family:'Kanit',sans-serif}
+.topbar .brand{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.4px;min-width:0}
+.topbar .brand img{height:30px;width:30px;object-fit:contain}
+.topbar .brand b{color:var(--gold-lt);font-weight:600;letter-spacing:1.2px}
+.topbar .brand span{opacity:.8;font-weight:300;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn-gold{display:flex;align-items:center;gap:7px;background:linear-gradient(135deg,#e6c65a,#b8912f);color:#2a0b3d;border:0;padding:7px 14px;border-radius:999px;
+  font-family:'Kanit',sans-serif;font-size:12.5px;font-weight:500;cursor:pointer;white-space:nowrap}
+.btn-gold:hover{filter:brightness(1.08)}
+.btn-gold svg{width:15px;height:15px}
+
+.stage{position:relative;z-index:10;flex:1;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;perspective:2600px;touch-action:pan-y}
+.stage.zoomed{cursor:grab}.stage.zoomed.drag{cursor:grabbing}
+.scaler{width:calc(var(--PW)*2);height:var(--PH);flex-shrink:0;transform-origin:center center;transform-style:preserve-3d;will-change:transform}
+.book{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.45,.05,.2,1)}
+.shadow{position:absolute;top:0;width:50%;height:100%;box-shadow:0 24px 54px rgba(59,15,84,.34),0 3px 12px rgba(59,15,84,.22);opacity:0;transition:opacity .5s;pointer-events:none}
+.shadow.l{left:0}.shadow.r{left:50%}
+.book.has-l .shadow.l,.book.has-r .shadow.r{opacity:1}
+.leaf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;
+  transition:transform .9s cubic-bezier(.45,.05,.2,1)}
+.leaf.flipped{transform:rotateY(-180deg)}
+.leaf .page{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.leaf .page.back{transform:rotateY(180deg)}
+/* gutter + sheen */
+.page::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:40}
+.page.front::after{background:linear-gradient(90deg,rgba(15,3,24,.26) 0,rgba(15,3,24,.07) 4%,transparent 11%)}
+.page.back::after{background:linear-gradient(270deg,rgba(15,3,24,.28) 0,rgba(15,3,24,.07) 4%,transparent 11%)}
+.leaf.turning .page.front::after{background:linear-gradient(90deg,rgba(15,3,24,.30) 0,rgba(15,3,24,.10) 30%,rgba(255,255,255,.10) 70%,rgba(15,3,24,.12) 100%)}
+.leaf.turning .page.back::after{background:linear-gradient(270deg,rgba(15,3,24,.30) 0,rgba(15,3,24,.10) 30%,rgba(255,255,255,.10) 70%,rgba(15,3,24,.12) 100%)}
+
+.nav{position:absolute;top:50%;transform:translateY(-50%);z-index:25;width:46px;height:76px;border:0;background:transparent;color:var(--plum);cursor:pointer;opacity:.7;
+  display:flex;align-items:center;justify-content:center;transition:opacity .2s,transform .2s}
+.nav svg{width:34px;height:60px}
+.nav:hover:not(:disabled){opacity:1;transform:translateY(-50%) scale(1.12)}
+.nav:disabled{opacity:.18;cursor:default}
+.stage.single .nav{display:none}
+.nav.prev{left:8px}.nav.next{right:8px}
+
+.bottombar{position:relative;z-index:30;height:48px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 12px;
+  background:linear-gradient(90deg,#2a0a3f,#3b0f54);border-top:1px solid rgba(212,175,55,.35);color:#fff}
+.tg{display:flex;align-items:center;gap:2px;flex:1}
+.tg.c{justify-content:center}.tg.r{justify-content:flex-end}
+.ib{width:38px;height:38px;border:0;background:transparent;color:#f1e4fb;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative}
+.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ib:hover{background:rgba(255,255,255,.12);color:#fff}
+.ib.on{color:var(--gold);background:rgba(212,175,55,.14)}
+.ib[data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:44px;left:50%;transform:translateX(-50%);background:#12041c;color:#fff;font:400 11.5px 'Kanit',sans-serif;
+  padding:4px 9px;border-radius:5px;white-space:nowrap;border:1px solid rgba(212,175,55,.4);z-index:5}
+.tg:first-child .ib[data-tip]:first-child:hover::after{left:0;transform:none}
+.tg.r .ib[data-tip]:last-child:hover::after{left:auto;right:0;transform:none}
+.pagebox{display:flex;align-items:center;gap:4px;background:#fff;border-radius:5px;padding:0 9px;height:26px;margin:0 6px;font:500 13px 'Kanit',sans-serif;color:var(--plum)}
+.pagebox input{width:44px;border:0;outline:0;text-align:center;font:inherit;color:inherit;background:transparent}
+.pagebox span{opacity:.7}
+
+.panel{position:absolute;z-index:28;background:rgba(26,7,39,.94);backdrop-filter:blur(8px);color:#fff;transition:transform .35s ease,opacity .35s;border:1px solid rgba(212,175,55,.3)}
+.thumbs{left:0;right:0;bottom:0;height:150px;transform:translateY(105%);opacity:0;display:flex;gap:12px;align-items:center;overflow-x:auto;padding:0 18px;border-width:1px 0 0}
+.thumbs.open{transform:none;opacity:1}
+.thumb{flex-shrink:0;cursor:pointer;text-align:center;font:400 11px 'Kanit',sans-serif;color:#d9c7ea}
+.thumb .tw{display:flex;border:2px solid transparent;border-radius:3px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.5);background:#fff}
+.thumb.cur .tw{border-color:var(--gold)}
+.thumb:hover .tw{border-color:#fff}
+.thumb .tp{width:77px;height:109px;overflow:hidden;position:relative;flex-shrink:0}
+.thumb .tp .page{position:absolute;left:0;top:0;transform:scale(.1295);transform-origin:0 0}
+.thumb em{display:block;font-style:normal;margin-top:5px}
+.toc{left:0;top:0;bottom:0;width:290px;max-width:84vw;transform:translateX(-105%);opacity:0;padding:16px 0;overflow-y:auto;border-width:0 1px 0 0;font-family:'Kanit',sans-serif}
+.toc.open{transform:none;opacity:1}
+.toc h3{font-size:14px;font-weight:500;color:var(--gold-lt);padding:0 20px 10px;letter-spacing:1px;border-bottom:1px solid rgba(212,175,55,.25);margin-bottom:6px}
+.toc a{display:flex;justify-content:space-between;gap:10px;padding:8px 20px;font-size:13px;font-weight:300;color:#eadcf6;cursor:pointer;text-decoration:none}
+.toc a:hover{background:rgba(255,255,255,.08);color:#fff}
+.toc a i{font-style:normal;color:var(--gold);font-weight:400}
+.toc a.sub{padding-left:34px;font-size:12.5px}
+.toast{position:absolute;z-index:40;left:50%;bottom:16px;transform:translate(-50%,20px);background:#12041c;color:#fff;border:1px solid rgba(212,175,55,.5);
+  font:400 12.5px 'Kanit',sans-serif;padding:7px 16px;border-radius:999px;opacity:0;transition:all .3s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:640px){.pagebox span{display:none}.pagebox input{width:36px}.topbar .brand span{display:none}.hide-s{display:none!important}.ib{width:34px}.pagebox{margin:0 2px}}
+
+
+/* ===== PAGE BASE — Kanit thin / bold only ===== */
+.page{width:var(--PW);height:var(--PH);background:#fff;overflow:hidden;position:relative;display:flex;flex-direction:column;font:300 13px/1.65 'Kanit',sans-serif}
+.page b,.page strong{font-weight:600}
+.folio{position:absolute;bottom:22px;font:300 10px 'Kanit',sans-serif;color:var(--muted);letter-spacing:2px;z-index:5;display:flex;align-items:center;gap:9px}
+.folio::before{content:"";width:26px;height:1px;background:var(--gold)}
+.page.back .folio{left:44px}.page.front .folio{right:44px;flex-direction:row-reverse}
+.rh{position:absolute;top:26px;left:44px;right:44px;display:flex;justify-content:space-between;font:300 9px 'Kanit',sans-serif;letter-spacing:3.2px;color:var(--muted);text-transform:uppercase;z-index:5}
+.rh b{font-weight:500;color:var(--plum)}
+.eb{font:400 10px 'Kanit',sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--gold-dk)}
+.h{font:700 34px/1.15 'Kanit',sans-serif;color:var(--plum);margin-top:8px}
+.h i{font-style:normal;font-weight:200}
+.rule{width:44px;height:2px;background:var(--gold);margin:16px 0 20px}
+.in{position:relative;z-index:2;padding:72px 48px 0;flex:1;display:flex;flex-direction:column;min-height:0}
+.dark{background:linear-gradient(170deg,#45126a 0%,#3b0f54 45%,#230734 100%);color:#fff}
+.dark .eb{color:var(--gold-lt)}.dark .h{color:#fff}.dark .rh{color:#cdb9e0}.dark .rh b{color:var(--gold-lt)}.dark .folio{color:#cdb9e0}
+.wm{position:absolute;opacity:.07;pointer-events:none}
+
+/* COVER — quiet luxury */
+.cover{background:#fff;color:var(--plum)}
+.cover .of{position:absolute;left:0;right:0;bottom:0;height:400px;background:url('assets/opt/cover-office2.webp') center bottom/cover}
+.cover .of::after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.8) 55%,rgba(255,255,255,.96))}
+.cover .lfa{position:absolute;right:-90px;top:200px;width:420px;transform:scaleX(-1) rotate(-10deg);opacity:.18;-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent 92%);mask-image:linear-gradient(180deg,#000 45%,transparent 92%)}
+.cover .dna{position:absolute;right:54px;top:96px;width:150px;height:300px;opacity:.13;fill:none;stroke:var(--violet);stroke-width:.5;stroke-linecap:round}
+.cover .fr{position:absolute;inset:22px;border:1px solid rgba(201,166,60,.6);pointer-events:none;z-index:3}
+.cover .tp{position:absolute;left:50px;right:50px;top:50px;display:flex;justify-content:space-between;align-items:center}
+.cover .tp .lk{display:flex;align-items:center;gap:11px}
+.cover .tp img{width:46px;height:46px;object-fit:contain}
+.cover .tp b{font:600 15px 'Kanit',sans-serif;letter-spacing:4px}
+.cover .tp span{font:300 9.5px 'Kanit',sans-serif;letter-spacing:3px;color:var(--muted);text-transform:uppercase}
+.cover .tt{position:absolute;left:50px;top:150px}
+.cover .tt .eb{letter-spacing:5px}
+.cover .tt h1{font:200 76px/0.98 'Kanit',sans-serif;letter-spacing:-1px;margin-top:16px;color:var(--plum)}
+.cover .tt h1 b{font-weight:600}
+.cover .tt i{display:block;width:44px;height:2px;background:var(--gold);margin:24px 0 16px}
+.cover .tt .s1{font:400 12px 'Kanit',sans-serif;letter-spacing:6px;color:var(--violet)}
+.cover .bt{position:absolute;left:50px;right:50px;bottom:48px;display:flex;justify-content:flex-end;align-items:flex-end;text-align:right;z-index:3}
+.cover .bt b{display:block;font:600 16px 'Kanit',sans-serif;letter-spacing:5px;color:var(--plum)}
+.cover .bt p{font:300 12px 'Kanit',sans-serif;color:var(--plum-mid);margin-top:5px}
+.cover .bt small{font:300 8.5px/2 'Kanit',sans-serif;letter-spacing:3px;color:var(--gold-dk);text-transform:uppercase;text-align:right}
+
+/* CONTENTS */
+.tc a{display:flex;align-items:baseline;gap:10px;padding:3.4px 0;border-bottom:1px solid #f3ecf8;font:400 13.5px 'Kanit',sans-serif;color:var(--plum);cursor:pointer;text-decoration:none}
+.tc a.sub{padding-left:22px;font-weight:300;font-size:12.5px;color:var(--ink)}
+.tc a::after{content:attr(data-n);order:3;font:200 14px 'Kanit',sans-serif;color:var(--gold-dk)}
+.tc a span{flex:1}
+.tc a:hover{color:var(--violet)}
+
+/* VISION */
+.vis .q{font:200 15.5px/1.95 'Kanit',sans-serif;color:#f1e6fa;margin-top:4px}
+.vis .q b{font-weight:600;color:var(--gold-lt)}
+.vis .slg{margin-top:22px;padding:16px 20px;border-left:2px solid var(--gold);background:rgba(255,255,255,.06)}
+.vis .slg b{display:block;font:700 22px 'Kanit',sans-serif;letter-spacing:2px;color:#fff}
+.vis .slg span{font:300 14px 'Kanit',sans-serif;color:var(--gold-lt)}
+.vis .pic{margin-top:26px;height:252px;border-radius:4px;overflow:hidden;border:1px solid rgba(240,223,160,.45);padding:6px}
+.vis .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.vis .cap{font:300 10px 'Kanit',sans-serif;letter-spacing:2.5px;color:#cdb9e0;margin-top:10px;text-transform:uppercase}
+
+/* ABOUT */
+.abt .hero{height:300px;position:relative;flex-shrink:0}
+.abt .hero img{width:100%;height:100%;object-fit:cover}
+.abt .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(35,7,52,.4) 0,transparent 30%,transparent 62%,#fff 100%)}
+.abt .rh{color:#fff}.abt .rh b{color:var(--gold-lt)}
+.abt .in{padding:6px 48px 0}
+.abt p{font-size:14px;line-height:1.85;margin-bottom:12px}
+.abt p b{color:var(--plum)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0}
+.stats div+div{border-left:1px solid var(--line);padding-left:18px}
+.stats b{display:block;font:600 18px 'Kanit',sans-serif;color:var(--plum)}
+.stats span{font-size:11px;color:var(--muted);letter-spacing:.5px}
+.abt .net{margin-top:16px;font-size:13px;color:var(--plum);display:flex;gap:12px;align-items:center}
+
+/* EXEC */
+.xp{position:relative;overflow:hidden;border-radius:4px;color:#fff;background:linear-gradient(135deg,#230734 0%,#45126a 58%,#6d2591 100%)}
+.xp::before{content:"";position:absolute;right:38px;top:14px;width:250px;height:250px;background:url('assets/opt/logo-main.webp') center/contain no-repeat;opacity:.13}
+.xp::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--gold-dk),var(--gold-lt),var(--gold-dk))}
+.xp .ph{position:absolute;bottom:0;filter:drop-shadow(-8px 6px 16px rgba(0,0,0,.4))}
+.role{font:400 9.5px 'Kanit',sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold-lt)}
+.ceo{height:272px}
+.ceo .ph{right:30px;height:262px}
+.ceo .tx{position:absolute;left:28px;top:34px;width:280px;z-index:2}
+.ceo .th2{font:300 12.5px 'Kanit',sans-serif;color:#eadcf6;margin-top:2px}
+.ceo h3{font:700 26px 'Kanit',sans-serif;margin-top:10px}
+.ceo p{font-size:12.3px;line-height:1.75;color:#eadcf6;margin-top:8px}
+.execs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.exec .xp{height:232px}
+.exec .xp::before{right:50%;transform:translateX(50%);top:8px;width:216px;height:216px}
+.exec .ph{left:50%;transform:translateX(-50%);height:222px}
+.exec .cp2{text-align:center;padding-top:12px}
+.exec .role{color:var(--gold-dk)}
+.exec h4{font:600 15px 'Kanit',sans-serif;color:var(--plum);margin-top:3px}
+.exec p{font-size:11.5px;color:var(--muted);line-height:1.5;padding:0 6px}
+
+.exb::before{content:"";position:absolute;left:0;right:0;top:0;height:300px;background:url('assets/opt/building-hd.webp') 60% 40%/cover;opacity:.16;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 35%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 35%,transparent 100%)}
+
+/* AWARDS */
+.awd .banner{margin-top:6px;border-radius:4px;overflow:hidden;box-shadow:0 14px 30px rgba(35,7,52,.25)}
+.awd .banner img{width:100%}
+.awl{margin-top:26px}
+.aw{display:grid;grid-template-columns:54px 1fr;gap:16px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
+.aw:first-child{border-top:1px solid var(--line)}
+.aw i{font:200 38px/1 'Kanit',sans-serif;font-style:normal;color:var(--gold)}
+.aw b{display:block;font:600 14.5px/1.4 'Kanit',sans-serif;color:var(--plum)}
+.aw span{font:300 10.5px 'Kanit',sans-serif;letter-spacing:2.5px;color:var(--muted);text-transform:uppercase}
+
+/* NO.1 SYSTEM (one page) */
+.n1 .top{display:grid;grid-template-columns:104px 1fr;gap:24px;align-items:center;margin-top:20px}
+.n1 .top img{width:104px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.4))}
+.n1 .big{font:700 42px/1 'Kanit',sans-serif;letter-spacing:2px;color:#fff}
+.n1 .big small{display:block;font:200 16px 'Kanit',sans-serif;letter-spacing:9px;color:var(--gold-lt);margin-top:11px}
+.n1 .desc{font:300 13.5px/1.85 'Kanit',sans-serif;color:#f1e6fa;margin-top:24px}
+.n1 .desc b{color:var(--gold-lt);font-weight:500}
+.n1 .sub5{font:600 12px 'Kanit',sans-serif;letter-spacing:4px;color:var(--gold-lt);margin-top:26px;display:flex;align-items:center;gap:12px}
+.n1 .sub5::after{content:"";flex:1;height:1px;background:rgba(240,223,160,.35)}
+.stair{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:end;margin-top:6px;height:178px}
+.stair .s{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.stair .s i{font:200 22px/1 'Kanit',sans-serif;font-style:normal;color:var(--gold);margin-bottom:5px}
+.stair .s .bar{border-radius:3px 3px 0 0;padding:10px 9px 0;height:calc(44px + var(--k)*25px);background:linear-gradient(180deg,rgba(240,223,160,calc(.16 + var(--k)*.06)),rgba(255,255,255,.04));border-top:2px solid var(--gold)}
+.stair .s .bar b{display:block;font:700 19px/1 'Kanit',sans-serif;letter-spacing:1.5px;color:#fff}
+.stl{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;border-top:1px solid rgba(240,223,160,.5);padding-top:9px}
+.stl div b{display:block;font:600 12px/1.3 'Kanit',sans-serif;color:#fff}
+.stl div span{display:block;font:300 10px/1.45 'Kanit',sans-serif;color:#d9c7ea;margin-top:3px}
+.n1 .pil{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+.n1 .pil div{border:1px solid rgba(240,223,160,.38);border-radius:4px;padding:12px 12px;background:rgba(255,255,255,.05);display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center}
+.n1 .pil i{grid-row:1/3;font:200 34px/1 'Kanit',sans-serif;font-style:normal;color:var(--gold)}
+.n1 .pil b{font:600 17px/1.1 'Kanit',sans-serif;color:#fff}
+.n1 .pil span{font:300 10.6px/1.4 'Kanit',sans-serif;color:#eadcf6}
+.n1 .stand{margin-top:18px;text-align:center;font:300 12.5px 'Kanit',sans-serif;letter-spacing:1.5px;color:var(--gold-lt)}
+
+/* INNOVATION */
+.nob figure{margin:0}
+.nob figure img{width:232px;height:150px;object-fit:cover;border-radius:6px;border:0;padding:0;box-shadow:0 10px 22px rgba(35,7,52,.22)}
+.nob figcaption{font:300 10px 'Kanit',sans-serif;color:var(--muted);margin-top:8px;letter-spacing:.3px}
+.medal{position:absolute;right:50px;top:60px;width:78px;height:111px;z-index:3;filter:drop-shadow(0 6px 8px rgba(80,55,0,.28))}
+.fir .trophy{position:absolute;right:54px;top:84px;width:108px;height:137px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.4))}
+.ctry{margin-top:auto;margin-bottom:62px;display:flex;gap:14px;align-items:center;padding-top:14px;border-top:1px solid var(--line)}
+.ctry .flag{width:52px;height:auto;flex-shrink:0;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 3px 8px rgba(35,7,52,.18)}
+.ctry b{display:block;font:600 13px 'Kanit',sans-serif;color:var(--plum)}
+.ctry span{display:block;font:300 11px/1.55 'Kanit',sans-serif;color:var(--muted)}
+.ctry.dk{margin-bottom:0;border-top-color:rgba(240,223,160,.3)}
+.ctry.dk b{color:#fff}.ctry.dk span{color:#d9c7ea}
+.fir .lg{margin-top:16px}
+.nob{display:grid;grid-template-columns:232px 1fr;gap:22px;align-items:center;margin-top:4px}
+.nob img{width:200px;height:200px;object-fit:cover;border-radius:50%;border:1px solid var(--gold);padding:6px;background:#fff}
+.nob .yr{font:200 44px/1 'Kanit',sans-serif;color:var(--gold)}
+.nob h3{font:600 17px/1.35 'Kanit',sans-serif;color:var(--plum);margin-top:4px}
+.nob p{font-size:12.3px;line-height:1.75;margin-top:8px}
+.nob small{display:block;font-size:10.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+.subh{font:600 13px 'Kanit',sans-serif;letter-spacing:2px;color:var(--plum);margin:26px 0 4px;display:flex;align-items:center;gap:12px}
+.subh::after{content:"";flex:1;height:1px;background:var(--line)}
+.inv{display:grid;grid-template-columns:30px 150px 1fr;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.inv i{font:200 20px 'Kanit',sans-serif;font-style:normal;color:var(--gold)}
+.inv b{color:var(--plum);font-size:13.5px}
+.fir .big{font:700 84px/0.9 'Kanit',sans-serif;color:#fff;letter-spacing:4px}
+.fir .big small{display:block;font:200 13px 'Kanit',sans-serif;letter-spacing:6px;color:var(--gold-lt);margin-top:10px}
+.fir p{font-size:13px;line-height:1.85;color:#eadcf6;margin-top:16px}
+.fir p b{color:var(--gold-lt)}
+.fk{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.fk div{border:1px solid rgba(240,223,160,.35);padding:14px 16px;border-radius:4px;background:rgba(255,255,255,.05)}
+.fk b{display:block;font:600 14px 'Kanit',sans-serif;color:var(--gold-lt);margin-bottom:3px}
+.fk span{font-size:11.8px;line-height:1.6;color:#eadcf6;display:block}
+.fir .lg{margin-top:auto;margin-bottom:64px;background:#fff;border-radius:4px;padding:12px 18px}
+.fir .lg img{width:100%;max-height:34px;object-fit:contain}
+
+/* PRODUCT HERO (one product, big) */
+.ph1{align-items:center;text-align:center;background:#fff}
+.ph1 .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.17;filter:saturate(.75);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 42%,transparent 26%,#000 90%);mask-image:radial-gradient(ellipse at 50% 42%,transparent 26%,#000 90%)}
+.ph1 .glow{position:absolute;left:50%;top:372px;width:470px;height:470px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fff 0%,#f6eefb 46%,rgba(246,238,251,0) 70%)}
+.ph1 .no{position:absolute;left:44px;top:54px;font:200 96px/1 'Kanit',sans-serif;color:#e3d2f0;letter-spacing:-2px;z-index:2}
+.ph1 .cat{position:absolute;right:44px;top:74px;z-index:2;text-align:right;font:400 9.5px/1.9 'Kanit',sans-serif;letter-spacing:3.4px;color:var(--gold-dk);text-transform:uppercase;max-width:230px}
+.ph1 .pk{position:relative;z-index:3;margin-top:168px;width:440px;height:400px;display:flex;align-items:flex-end;justify-content:center;gap:16px}
+.ph1 .pk img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 22px 22px rgba(35,7,52,.28))}
+.ph1 .sh{position:relative;z-index:2;width:300px;height:22px;margin-top:-4px;border-radius:50%;background:radial-gradient(ellipse,rgba(35,7,52,.20),transparent 70%)}
+.ph1 .nm{position:relative;z-index:3;font:700 33px/1.15 'Kanit',sans-serif;color:var(--plum);margin-top:18px;padding:0 40px}
+.ph1 .th{position:relative;z-index:3;font:300 14.5px/1.5 'Kanit',sans-serif;color:var(--muted);margin-top:6px;padding:0 50px}
+.ph1 .gl{position:relative;z-index:3;width:44px;height:2px;background:var(--gold);margin-top:14px}
+.ph1 .tags{position:relative;z-index:3;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px;padding:0 40px}
+.ph1 .tags span{font:400 10.5px 'Kanit',sans-serif;letter-spacing:.6px;padding:4px 14px;border-radius:999px;border:1px solid #d9c3ea;color:var(--plum);background:rgba(255,255,255,.8)}
+.ph1 .crt{position:absolute;left:0;right:0;bottom:44px;display:flex;justify-content:center;z-index:3}
+.ph1 .crt img{max-height:26px;max-width:330px;object-fit:contain}
+
+/* PRODUCT DETAIL */
+.pd .in{padding:66px 46px 0}
+.pd .pn{font:700 22px/1.2 'Kanit',sans-serif;color:var(--plum);margin-top:6px}
+.pd .imgs{display:grid;gap:10px;margin-top:16px}
+.pd .imgs.n2{grid-template-columns:1.25fr 1fr}
+.pd .imgs img{width:100%;height:var(--ih,140px);object-fit:cover;border-radius:4px}
+.pd.tight .sec{margin-top:15px}
+.sec{font:600 12.5px 'Kanit',sans-serif;letter-spacing:2px;color:var(--plum);margin:20px 0 8px;display:flex;align-items:center;gap:12px}
+.sec::before{content:"";width:18px;height:2px;background:var(--gold)}
+.sec::after{content:"";flex:1;height:1px;background:var(--line)}
+.sec small{font:300 10.5px 'Kanit',sans-serif;letter-spacing:.5px;color:var(--muted)}
+.ing{list-style:none;font-size:12px;line-height:1.5}
+.ing.c2{columns:2;column-gap:24px}
+.ing li{break-inside:avoid;padding:5px 0;border-bottom:1px solid #f3ecf8;display:flex;gap:10px;align-items:baseline}
+.ing li div{flex:1}
+.ing b{color:var(--plum)}
+.ing span{display:block;font-size:11px;color:var(--muted);line-height:1.45}
+.ing em{font:600 16px 'Kanit',sans-serif;font-style:normal;color:var(--gold-dk);white-space:nowrap}
+.bn{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;font-size:12px;line-height:1.45}
+.bn>div{display:grid;grid-template-columns:26px 1fr;gap:6px;align-items:baseline;padding:6px 0;border-bottom:1px solid #f3ecf8}
+.bn i{font:200 17px 'Kanit',sans-serif;font-style:normal;color:var(--gold)}
+.bn b{color:var(--plum);font-weight:500}
+.bn span{display:block;font-size:10.8px;color:var(--muted)}
+.use{margin-top:16px;font-size:11.8px;line-height:1.6;padding:10px 14px;background:var(--lav);border-left:2px solid var(--gold);color:var(--plum)}
+.use b{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font:400 10.8px 'Kanit',sans-serif;padding:4px 12px;border-radius:999px;background:var(--lav);color:var(--plum)}
+.chips span b{font-weight:600}
+
+/* line-art band (bottom of detail page) */
+.art{display:block;width:100%;height:auto}
+.pd .art{margin-top:auto;margin-bottom:62px}
+.pd .art.top{margin:16px 0 0}
+.pd .in>*,.ru .in>*{flex-shrink:0}
+
+/* GALLERY (activities / travel) */
+.gal .in{padding:64px 40px 0}
+.gal .h{font-size:28px}
+.gal .lead{font-size:12.5px;color:var(--muted);margin-top:-8px}
+.gg{display:grid;gap:12px 10px;margin-top:18px}
+.gg.c4{grid-template-columns:repeat(4,1fr)}
+.gg.c3{grid-template-columns:repeat(3,1fr);gap:16px 14px}
+.gg figure{margin:0}
+.gg img{width:100%;aspect-ratio:210/297;object-fit:cover;object-position:top;border-radius:3px;border:1px solid var(--line);box-shadow:0 6px 14px rgba(35,7,52,.14)}
+.gg figcaption{font:400 9.6px/1.35 'Kanit',sans-serif;color:var(--plum);text-align:center;margin-top:5px}
+.gg.c3 figcaption{font-size:11px;margin-top:7px}
+.gg figcaption span{display:block;font-weight:300;color:var(--muted);font-size:.9em}
+
+/* REAL USERS */
+.ru .in{padding:64px 36px 0}
+.ru .h{font-size:28px}
+.ru .lead{font-size:12.5px;color:var(--muted);margin-top:-8px;margin-bottom:6px}
+.ru .cp{display:flex;align-items:baseline;gap:10px;margin:14px 0 7px}
+.ru .cp i{font:200 22px/1 'Kanit',sans-serif;font-style:normal;color:var(--gold)}
+.ru .cp b{font:600 13.5px 'Kanit',sans-serif;color:var(--plum)}
+.ru .cp span{font:300 10.5px 'Kanit',sans-serif;letter-spacing:1px;color:var(--muted)}
+.ru .cp::after{content:"";flex:1;height:1px;background:var(--line);align-self:center}
+.ru .row{display:flex;gap:5px;margin-bottom:5px}
+.ru .row img{object-fit:cover;border-radius:3px;flex-shrink:0}
+.ru .end{margin-top:auto;margin-bottom:62px;text-align:center;font:200 12px 'Kanit',sans-serif;letter-spacing:3px;color:var(--gold-dk)}
+
+/* CONTACT */
+.ct .lock{display:flex;align-items:center;gap:14px}
+.ct .lock img{width:64px;height:64px;object-fit:contain}
+.ct .lock b{display:block;font:600 20px 'Kanit',sans-serif;letter-spacing:5px}
+.ct .lock small{font:300 11.5px 'Kanit',sans-serif;color:var(--gold-lt);letter-spacing:1px}
+.crow{display:grid;grid-template-columns:42px 1fr;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid rgba(240,223,160,.2)}
+.crow .ic{width:42px;height:42px;border-radius:50%;border:1px solid rgba(240,223,160,.6);display:flex;align-items:center;justify-content:center;color:var(--gold-lt)}
+.crow .ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.crow small{display:block;font:400 9.5px 'Kanit',sans-serif;letter-spacing:2.5px;color:var(--gold-lt);text-transform:uppercase}
+.crow div div{font-size:14.5px;line-height:1.55;margin-top:2px}
+.qr{margin-top:34px;display:flex;gap:20px;align-items:center;background:#fff;color:var(--plum);border-radius:4px;padding:16px 20px}
+.qr img{width:112px;height:112px;flex-shrink:0}
+.qr b{display:block;font:600 18px 'Kanit',sans-serif}
+.qr p{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.6}
+.ct .slog{margin-top:auto;margin-bottom:66px;text-align:center;font:200 17px 'Kanit',sans-serif;letter-spacing:7px;color:var(--gold-lt);text-transform:uppercase}
+.ct .slog small{display:block;font:300 12.5px 'Kanit',sans-serif;color:#eadcf6;margin-top:6px;letter-spacing:.5px;text-transform:none}
+/* ===== PRINT → A4 PDF ===== */
+@page{size:A4 portrait;margin:0}
+@media print{
+  html,body{height:auto;overflow:visible;background:#fff;display:block}
+  .no-print{display:none!important}
+  .stage{display:block;overflow:visible;perspective:none}
+  .scaler,.book,.leaf{position:static!important;width:auto!important;height:auto!important;transform:none!important;transition:none!important;display:block!important;visibility:visible!important}
+  .leaf .page{position:relative!important;inset:auto;transform:none!important;backface-visibility:visible;-webkit-backface-visibility:visible;zoom:1.3333;height:841.5px;break-after:page;page-break-after:always;break-inside:avoid}
+  .page::after{display:none}
+}
+
+
+  </style>
+</head>
+<body>
+  <div class="backdrop no-print"></div>
+  <header class="topbar no-print">
+    <div class="brand"><img src="assets/opt/logo-main.webp" alt="" /><b>SPR99 WORLD</b><span>— Company Profile &amp; Product Catalog</span></div>
+    <button class="btn-gold" id="btnPdf"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>บันทึกเป็น PDF (A4)</span></button>
+  </header>
+  <main class="stage" id="stage">
+    <button class="nav prev no-print" id="btnPrev" aria-label="หน้าก่อนหน้า"><svg viewBox="0 0 34 60" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6L8 30l16 24"/></svg></button>
+    <div class="scaler" id="scaler">
+    <div class="book" id="book">
+      <div class="shadow l no-print"></div><div class="shadow r no-print"></div>
+      <div class="leaf" data-leaf="0">
+        <section class="page front cover" data-page="1"><div class="of"></div><div class="fr"></div>
+  <div class="tp"><div class="lk"><img src="assets/opt/logo-main.webp" alt="SPR99 Logo" /><b>SPR99 WORLD</b></div><span>www.spr99world.com</span></div>
+  <div class="tt"><div class="eb">SPR 99 Co., Ltd.</div><h1>Company<br/><b>Profile</b></h1><i></i><div class="s1">&amp; PRODUCT CATALOG</div></div>
+  <div class="bt"><div><b>SUPPORT PEOPLE RICH</b><p>ส่งเสริมสนับสนุนผู้คนให้ร่ำรวย อย่างยั่งยืน อย่างมีความสุข</p></div></div></section>
+        <section class="page back tc" data-page="2"><div class="rh"><b>SPR99 WORLD</b><span>Contents</span></div><div class="in"><div class="eb">Contents</div><h2 class="h">สารบัญ</h2><div class="rule"></div><div class="tc"><a data-goto="3" data-n="03"><span>วิสัยทัศน์</span></a><a data-goto="4" data-n="04"><span>เกี่ยวกับเรา</span></a><a data-goto="5" data-n="05"><span>คณะผู้บริหาร</span></a><a data-goto="6" data-n="06"><span>รางวัลแห่งความสำเร็จ</span></a><a data-goto="7" data-n="07"><span>NO.1 SYSTEM</span></a><a data-goto="8" data-n="08"><span>นวัตกรรมอาหารเสริม</span></a><a data-goto="9" data-n="09"><span>เทคโนโลยี FIR</span></a><a data-goto="10" data-n="10" class=sub><span>Lively Phyto Telo Gena</span></a><a data-goto="12" data-n="12" class=sub><span>Love Colla</span></a><a data-goto="14" data-n="14" class=sub><span>Love For Lady</span></a><a data-goto="16" data-n="16" class=sub><span>Lover Coffee 39 in 1</span></a><a data-goto="18" data-n="18" class=sub><span>2X</span></a><a data-goto="20" data-n="20" class=sub><span>MIDAS-888</span></a><a data-goto="22" data-n="22" class=sub><span>MIDAS AMINO</span></a><a data-goto="24" data-n="24" class=sub><span>MIDAS CHITOSAN+</span></a><a data-goto="26" data-n="26" class=sub><span>Power Turbo Plus+</span></a><a data-goto="28" data-n="28" class=sub><span>Super Amino Nano</span></a><a data-goto="30" data-n="30"><span>ประมวลภาพกิจกรรม</span></a><a data-goto="31" data-n="31"><span>ท่องเที่ยวกับ SPR99</span></a><a data-goto="32" data-n="32"><span>ผลลัพธ์จากผู้ใช้จริง</span></a><a data-goto="36" data-n="36"><span>ติดต่อเรา</span></a></div></div><div class="folio">02</div></section>
+      </div>
+      <div class="leaf" data-leaf="1">
+        <section class="page front dark vis" data-page="3"><img class="wm" src="assets/opt/logo-main.webp" alt="" style="left:-150px;bottom:-160px;width:520px" />
+  <div class="rh"><b>SPR99 WORLD</b><span>Vision</span></div>
+  <div class="in"><div class="eb">Our Vision</div><h2 class="h">วิสัยทัศน์</h2><div class="rule"></div>
+   <p class="q">ต้องการช่วย<b>ส่งเสริม สนับสนุน</b>ให้ผู้คนที่เข้ามาร่วมธุรกิจกับ SPR 99 ได้ประสบความสำเร็จตามเป้าหมาย</p>
+   <div class="slg"><b>SUPPORT PEOPLE RICH</b><span>ส่งเสริมสนับสนุนผู้คนให้ร่ำรวย อย่างยั่งยืน อย่างมีความสุข</span></div>
+   <div class="pic"><img src="assets/opt/team-event.webp" alt="ครอบครัว SPR99" /></div><div class="cap">SPR99 Family</div></div><div class="folio">03</div></section>
+        <section class="page back abt" data-page="4"><div class="rh"><span>About Us</span><b>Company Profile</b></div>
+  <div class="hero"><img src="assets/opt/building.webp" alt="อาคารสำนักงานใหญ่ บริษัท เอสพีอาร์ 99 จำกัด" /></div>
+  <div class="in"><div class="eb">Our Company</div><h2 class="h">เกี่ยวกับเรา</h2><div class="rule"></div>
+   <p><b>บริษัท เอสพีอาร์ 99 จำกัด (SPR 99 CO., LTD.)</b> ก่อตั้งขึ้นเมื่อวันที่ 27 สิงหาคม พ.ศ. 2564 ณ อำเภอนางรอง จังหวัดบุรีรัมย์</p>
+   <p>ดำเนินกิจการด้านการจัดจำหน่ายผลิตภัณฑ์เสริมอาหาร สมุนไพร นวัตกรรมดูแลสุขภาพและความงาม สินค้าอุปโภคบริโภค รวมถึงปุ๋ยและเคมีภัณฑ์ทางการเกษตร อย่างถูกต้องตามกฎหมาย และได้รับหนังสือรับรองจากสำนักงานคณะกรรมการคุ้มครองผู้บริโภค (สคบ.)</p>
+   <div class="stats"><div><b>27 ส.ค. 2564</b><span>วันจดทะเบียน</span></div><div><b>1,000,000 ฿</b><span>ทุนจดทะเบียน</span></div><div><b>ผ่าน สคบ.</b><span>รับรองถูกต้อง</span></div></div>
+   <div class="net"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#c9a63c" stroke-width="1.3"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><div><b>เครือข่ายพันธมิตร</b> ครอบคลุมหลากหลายภูมิภาคทั่วประเทศไทย และ สปป.ลาว</div></div></div><div class="folio">04</div></section>
+      </div>
+      <div class="leaf" data-leaf="2">
+        <section class="page front exb" data-page="5"><div class="rh"><b>SPR99 WORLD</b><span>Leadership</span></div>
+  <div class="in"><div class="eb">Executive Team</div><h2 class="h">คณะผู้บริหาร</h2><div class="rule"></div>
+   <div class="xp ceo"><img class="ph" src="assets/opt/ceo.webp" alt="คุณสายันต์ เข็มคง CEO" />
+    <div class="tx"><div class="role">Chief Executive Officer (CEO)</div><div class="th2">ประธานกรรมการบริหาร</div><h3>คุณสายันต์ เข็มคง</h3><p>ผู้นำทัพคณะผู้บริหารและสมาชิกพาร์ทเนอร์ในการดำเนินธุรกิจและจัดกิจกรรมต่างๆ ของบริษัท เอสพีอาร์ 99 จำกัด มุ่งขับเคลื่อนองค์กรให้เติบโตอย่างมั่นคงทั้งในประเทศไทยและ สปป.ลาว</p></div></div>
+   <div class="execs">
+    <div class="exec"><div class="xp"><img class="ph" src="assets/opt/vp-cut.webp" alt="รองประธานกรรมการบริษัท SPR99" /></div><div class="cp2"><div class="role">Vice Chair of the Board</div><h4>รองประธานกรรมการบริษัท SPR99</h4><p>ขับเคลื่อนระบบพัฒนาผู้นำและการขยายตลาดภูมิภาค</p></div></div>
+    <div class="exec"><div class="xp"><img class="ph" src="assets/opt/cco.webp" alt="CCO SPR99" /></div><div class="cp2"><div class="role">Chief Commercial Officer (CCO)</div><h4>ผู้บริหารฝ่ายการตลาด</h4><p>วางกลยุทธ์การเติบโตและสนับสนุนเครือข่ายพาร์ทเนอร์</p></div></div>
+   </div></div><div class="folio">05</div></section>
+        <section class="page back awd" data-page="6"><div class="rh"><span>Awards</span><b>2024</b></div>
+  <div class="in"><div class="eb">Awards of Success</div><h2 class="h">รางวัลแห่งความสำเร็จ</h2><div class="rule"></div>
+   <div class="banner"><img src="assets/opt/awards-2024.webp" alt="รางวัลแห่งความสำเร็จ บริษัท เอส พี อาร์ 99 จำกัด" /></div>
+   <div class="awl">
+    <div class="aw"><i>01</i><div><b>สุดยอดรางวัลผลิตภัณฑ์ดีเด่นแห่งปี 2024</b><span>Market Product Awards 2024</span></div></div>
+    <div class="aw"><i>02</i><div><b>สุดยอดรางวัลผู้บริหารระดับอาเซียนแห่งปี 2024</b><span>AEC Top CEO Award 2024</span></div></div>
+    <div class="aw"><i>03</i><div><b>สุดยอดรางวัลธุรกิจดีเด่นแห่งปี 2024</b><span>ASEAN Plus Awards 2024</span></div></div>
+   </div></div><div class="folio">06</div></section>
+      </div>
+      <div class="leaf" data-leaf="3">
+        <section class="page front dark n1" data-page="7"><img class="wm" src="assets/opt/logo-main.webp" alt="" style="left:-160px;bottom:-170px;width:540px" />
+  <div class="rh"><span>Business System</span><b>NO.1 SYSTEM</b></div>
+  <div class="in"><div class="eb">Our System</div>
+   <div class="top"><img src="assets/opt/logo-one.webp" alt="Number One" /><div><div class="big">NO.1 SYSTEM<small>เรียน • ทำ • เติบโต</small></div></div></div>
+   <p class="desc">ระบบพัฒนาคนให้เดินเป็นขั้น จาก <b>เปิดใจ → เข้าใจ → ตัดสินใจ</b> จนเป็น<b>ผู้นำในใจคน</b> ทำให้ทีมเห็นทางเดียวกัน และเดินไปทีละขั้น</p>
+   <div class="sub5">5 STEPS TO BE RICH</div>
+   <div class="stair"><div class="s" style="--k:0"><i>01</i><div class="bar"><b>OPP</b></div></div><div class="s" style="--k:1"><i>02</i><div class="bar"><b>BBC</b></div></div><div class="s" style="--k:2"><i>03</i><div class="bar"><b>BOC</b></div></div><div class="s" style="--k:3"><i>04</i><div class="bar"><b>TTC</b></div></div><div class="s" style="--k:4"><i>05</i><div class="bar"><b>TLC</b></div></div></div>
+   <div class="stl"><div><b>เปิดใจ</b><span>เริ่มจากความฝันและโอกาส</span></div><div><b>เข้าใจ</b><span>เข้าใจระบบ สินค้า และแผน</span></div><div><b>ตัดสินใจ</b><span>เลือกลงมืออย่างจริงจัง</span></div><div><b>แรงบันดาลใจ</b><span>เติมพลังและความเชื่อมั่น</span></div><div><b>ผู้นำในใจคน</b><span>ดูแลทีมจนเกิดผู้นำใหม่</span></div></div>
+   <div class="pil"><div><i>1</i><b>เรียน</b><span>เข้าใจแนวคิด เห็นโอกาส</span></div><div><i>2</i><b>ทำ</b><span>ลงมือจริง ฝึกซ้ำทุกวัน</span></div><div><i>3</i><b>เติบโต</b><span>วัดผล เลื่อนขั้น</span></div></div>
+   <div class="stand">สอนง่าย • ทำตามง่าย • ส่งต่อได้</div></div><div class="folio">07</div></section>
+        <section class="page back " data-page="8"><div class="rh"><b>SPR99 WORLD</b><span>Innovation</span></div>
+  <svg class="medal" viewBox="0 0 90 128" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3bf"/><stop offset=".35" stop-color="#e6c65a"/><stop offset=".7" stop-color="#b8912f"/><stop offset="1" stop-color="#f0dfa0"/></linearGradient></defs><path d="M24 0h16l14 44H38z" fill="#3b0f54"/><path d="M66 0H50L36 44h16z" fill="#5b1d7d"/><path d="M30 0h4l14 44h-4z" fill="#c9a63c"/><path d="M60 0h-4L42 44h4z" fill="#e6c65a"/><circle cx="45" cy="46" r="6" fill="none" stroke="url(#gg)" stroke-width="2.5"/><circle cx="45" cy="86" r="38" fill="url(#gg)" stroke="#9a7a22" stroke-width="1"/><circle cx="45" cy="86" r="35" fill="none" stroke="#fff6cf" stroke-width="1" stroke-dasharray=".6 2.4" stroke-linecap="round"/><circle cx="45" cy="86" r="29.5" fill="#f4e3a1" fill-opacity=".45" stroke="#9a7a22" stroke-width=".8"/><path d="M51.8 108.9 L59.7 104.3 L65.1 96.9 L67.0 88.0 L65.1 79.1 L59.7 71.7 L51.8 67.1" fill="none" stroke="#8a6a16" stroke-width=".7"/><ellipse cx="55.0" cy="108.9" rx="3.4" ry="1.35" transform="rotate(-64 51.8 108.9)" fill="#8a6a16"/><ellipse cx="55.0" cy="108.9" rx="3.4" ry="1.35" transform="rotate(4 51.8 108.9)" fill="#8a6a16"/><ellipse cx="62.9" cy="104.3" rx="3.4" ry="1.35" transform="rotate(-88 59.7 104.3)" fill="#8a6a16"/><ellipse cx="62.9" cy="104.3" rx="3.4" ry="1.35" transform="rotate(-20 59.7 104.3)" fill="#8a6a16"/><ellipse cx="68.3" cy="96.9" rx="3.4" ry="1.35" transform="rotate(-112 65.1 96.9)" fill="#8a6a16"/><ellipse cx="68.3" cy="96.9" rx="3.4" ry="1.35" transform="rotate(-44 65.1 96.9)" fill="#8a6a16"/><ellipse cx="70.2" cy="88.0" rx="3.4" ry="1.35" transform="rotate(-136 67.0 88.0)" fill="#8a6a16"/><ellipse cx="70.2" cy="88.0" rx="3.4" ry="1.35" transform="rotate(-68 67.0 88.0)" fill="#8a6a16"/><ellipse cx="68.3" cy="79.1" rx="3.4" ry="1.35" transform="rotate(-160 65.1 79.1)" fill="#8a6a16"/><ellipse cx="68.3" cy="79.1" rx="3.4" ry="1.35" transform="rotate(-92 65.1 79.1)" fill="#8a6a16"/><ellipse cx="62.9" cy="71.7" rx="3.4" ry="1.35" transform="rotate(-184 59.7 71.7)" fill="#8a6a16"/><ellipse cx="62.9" cy="71.7" rx="3.4" ry="1.35" transform="rotate(-116 59.7 71.7)" fill="#8a6a16"/><path d="M38.2 108.9 L30.3 104.3 L24.9 96.9 L23.0 88.0 L24.9 79.1 L30.3 71.7 L38.2 67.1" fill="none" stroke="#8a6a16" stroke-width=".7"/><ellipse cx="41.4" cy="108.9" rx="3.4" ry="1.35" transform="rotate(-184 38.2 108.9)" fill="#8a6a16"/><ellipse cx="41.4" cy="108.9" rx="3.4" ry="1.35" transform="rotate(-116 38.2 108.9)" fill="#8a6a16"/><ellipse cx="33.5" cy="104.3" rx="3.4" ry="1.35" transform="rotate(-160 30.3 104.3)" fill="#8a6a16"/><ellipse cx="33.5" cy="104.3" rx="3.4" ry="1.35" transform="rotate(-92 30.3 104.3)" fill="#8a6a16"/><ellipse cx="28.1" cy="96.9" rx="3.4" ry="1.35" transform="rotate(-136 24.9 96.9)" fill="#8a6a16"/><ellipse cx="28.1" cy="96.9" rx="3.4" ry="1.35" transform="rotate(-68 24.9 96.9)" fill="#8a6a16"/><ellipse cx="26.2" cy="88.0" rx="3.4" ry="1.35" transform="rotate(-112 23.0 88.0)" fill="#8a6a16"/><ellipse cx="26.2" cy="88.0" rx="3.4" ry="1.35" transform="rotate(-44 23.0 88.0)" fill="#8a6a16"/><ellipse cx="28.1" cy="79.1" rx="3.4" ry="1.35" transform="rotate(-88 24.9 79.1)" fill="#8a6a16"/><ellipse cx="28.1" cy="79.1" rx="3.4" ry="1.35" transform="rotate(-20 24.9 79.1)" fill="#8a6a16"/><ellipse cx="33.5" cy="71.7" rx="3.4" ry="1.35" transform="rotate(-64 30.3 71.7)" fill="#8a6a16"/><ellipse cx="33.5" cy="71.7" rx="3.4" ry="1.35" transform="rotate(4 30.3 71.7)" fill="#8a6a16"/><path d="M45 62.5l1.8 3.7 4 .5-3 2.8.8 4-3.6-2-3.6 2 .8-4-3-2.8 4-.5z" fill="#7a5a10"/><text x="45" y="92" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="14" fill="#5d4308">2009</text><text x="45" y="100.5" text-anchor="middle" font-family="Kanit" font-weight="500" font-size="4.3" letter-spacing="1.3" fill="#5d4308">NOBEL PRIZE</text></svg>
+  <div class="in"><div class="eb">Science &amp; Innovation</div><h2 class="h">นวัตกรรม<i>อาหารเสริม</i></h2><div class="rule"></div>
+   <div class="nob"><figure><img src="assets/opt/telomere-px.webp" alt="โครโมโซมและเทโลเมียร์" /><figcaption>เทโลเมียร์ คือส่วนปลายโครโมโซม (สีทอง)</figcaption></figure>
+    <div><div class="yr">2009</div><h3>รางวัลโนเบล สาขาสรีรวิทยาหรือการแพทย์</h3>
+    <p>มอบให้แก่การค้นพบว่า <b>“เทโลเมียร์”</b> และเอนไซม์เทโลเมอเรส ทำหน้าที่ปกป้องปลายโครโมโซม ซึ่งเกี่ยวข้องกับความเสื่อมของเซลล์</p>
+    <small>Elizabeth H. Blackburn • Carol W. Greider • Jack W. Szostak<br/>องค์ความรู้ที่เป็นแรงบันดาลใจของแนวคิดการดูแลเทโลเมียร์ใน Lively Phyto Telo Gena</small></div></div>
+   <div class="subh">นวัตกรรม 5 ระดับโลก ใน LIVELY</div>
+   <div class="inv"><i>01</i><b>FIR TeloAge™</b><span>ปรับสมดุลพลังงานระดับเซลล์</span></div><div class="inv"><i>02</i><b>LipoTect™</b><span>ดูดซึมดี ออกฤทธิ์เต็มประสิทธิภาพ</span></div><div class="inv"><i>03</i><b>AbsoMaxx™</b><span>เพิ่มการดูดซึมสูงสุด พาสารสำคัญไปถึงระดับเซลล์</span></div><div class="inv"><i>04</i><b>Telo99™</b><span>ปกป้องเทโลเมียร์ ชะลอวัยระดับ DNA</span></div><div class="inv"><i>05</i><b>Nutrient Synergy</b><span>สารสกัดธรรมชาติเข้มข้น ปลอดภัย</span></div>
+   <div class="ctry"><svg class="flag" viewBox="0 0 16 10"><rect width="16" height="10" fill="#006aa7"/><path d="M5 0h2v10H5zM0 4h16v2H0z" fill="#fecc00"/></svg><div><b>สวีเดน</b><span>รางวัลโนเบลสาขาสรีรวิทยาหรือการแพทย์ ประกาศผลโดยสถาบันคาโรลินสกา กรุงสตอกโฮล์ม</span></div></div>
+  </div><div class="folio">08</div></section>
+      </div>
+      <div class="leaf" data-leaf="4">
+        <section class="page front dark fir" data-page="9"><img class="wm" src="assets/opt/logo-main.webp" alt="" style="right:-170px;top:-120px;width:520px" />
+  <div class="rh"><span>Technology</span><b>FIR • ORM</b></div>
+  <svg class="trophy" viewBox="0 0 110 140" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3bf"/><stop offset=".35" stop-color="#e6c65a"/><stop offset=".7" stop-color="#b8912f"/><stop offset="1" stop-color="#f0dfa0"/></linearGradient></defs><path d="M33 22C14 20 12 48 40 54M77 22c19-2 21 26-7 32" fill="none" stroke="url(#gg)" stroke-width="4" stroke-linecap="round"/><path d="M30 12h50c0 34-9 52-25 58C39 64 30 46 30 12z" fill="url(#gg)" stroke="#9a7a22" stroke-width="1"/><path d="M36 16h8c0 26 4 40 11 48C44 58 36 42 36 16z" fill="#fff" fill-opacity=".38"/><ellipse cx="55" cy="12" rx="25" ry="3.5" fill="#f8ecb8" stroke="#9a7a22" stroke-width=".8"/><path d="M55 26l3.8 7.8 8.6 1.2-6.2 6 1.5 8.5L55 45.5l-7.7 4 1.5-8.5-6.2-6 8.6-1.2z" fill="#7a5a10" fill-opacity=".8"/><path d="M50 70h10l2 16H48z" fill="url(#gg)" stroke="#9a7a22" stroke-width=".8"/><ellipse cx="55" cy="78" rx="8" ry="3" fill="url(#gg)" stroke="#9a7a22" stroke-width=".8"/><rect x="38" y="86" width="34" height="8" rx="2" fill="url(#gg)" stroke="#9a7a22" stroke-width=".8"/><rect x="28" y="94" width="54" height="22" rx="2.5" fill="#2a0a3f" stroke="#c9a63c" stroke-width="1"/><rect x="36" y="99" width="38" height="12" rx="1.5" fill="none" stroke="#c9a63c" stroke-width=".6"/><text x="55" y="107.8" text-anchor="middle" font-family="Kanit" font-weight="600" font-size="6.5" letter-spacing="1.5" fill="#f0dfa0">SEOUL 2018</text><path d="M92 20l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5zM16 6l1 2.8 2.8 1-2.8 1-1 2.8-1-2.8-2.8-1 2.8-1z" fill="#f0dfa0"/></svg>
+  <div class="in"><div class="eb">Far Infrared Technology</div>
+   <div class="big" style="margin-top:14px">FIR<small>INNOVATION FROM KOREA</small></div>
+   <p><b>FIR หรือ ฟาร์ อินฟราเรด (Far Infrared)</b> คือคลื่นพลังงานช่วงระดับไมครอนที่ 8–12 ซึ่งไม่สามารถมองเห็นได้ด้วยตาเปล่า เป็นนวัตกรรมที่นำมาใช้ในการผลิตอาหารเสริม เพื่อช่วยให้สารสำคัญมีโมเลกุลเล็ก ดูดซึมได้ง่ายขึ้น</p>
+   <div class="fk">
+    <div><b>รางวัลระดับนานาชาติ</b><span>เทคโนโลยี FIR ได้รับรางวัลจากงานสิ่งประดิษฐ์และนวัตกรรมนานาชาติ ปี 2018 ณ กรุงโซล ประเทศเกาหลี</span></div>
+    <div><b>เอกสิทธิ์จากเกาหลี</b><span>ผลิตโดย เซน ไบโอเทค โรงงานที่ได้รับเอกสิทธิ์เทคโนโลยี FIR จากเกาหลี</span></div>
+    <div><b>ระบบ ORM</b><span>Original Research Manufacturer ผลิตด้วยการนำงานวิจัยและทีม R&amp;D มาพัฒนาสูตรเฉพาะ</span></div>
+    <div><b>ใช้ในผลิตภัณฑ์</b><span>Lively Phyto Telo Gena และ Love Colla</span></div>
+   </div>
+   <div class="ctry dk"><svg class="flag" viewBox="0 0 36 24"><rect width="36" height="24" fill="#fff"/><g transform="translate(18 12) rotate(33.69)"><path d="M-6 0A6 6 0 0 1 6 0z" fill="#cd2e3a"/><path d="M-6 0A6 6 0 0 0 6 0z" fill="#0047a0"/><circle cx="-3" r="3" fill="#cd2e3a"/><circle cx="3" r="3" fill="#0047a0"/></g><g transform="translate(18 12) rotate(213.69)" fill="#111"><rect x="9.0" y="-3" width="1" height="6"/><rect x="10.5" y="-3" width="1" height="6"/><rect x="12.0" y="-3" width="1" height="6"/></g><g transform="translate(18 12) rotate(-33.69)" fill="#111"><rect x="9.0" y="-3" width="1" height="2.75"/><rect x="9.0" y=".25" width="1" height="2.75"/><rect x="10.5" y="-3" width="1" height="6"/><rect x="12.0" y="-3" width="1" height="2.75"/><rect x="12.0" y=".25" width="1" height="2.75"/></g><g transform="translate(18 12) rotate(146.31)" fill="#111"><rect x="9.0" y="-3" width="1" height="6"/><rect x="10.5" y="-3" width="1" height="2.75"/><rect x="10.5" y=".25" width="1" height="2.75"/><rect x="12.0" y="-3" width="1" height="6"/></g><g transform="translate(18 12) rotate(33.69)" fill="#111"><rect x="9.0" y="-3" width="1" height="2.75"/><rect x="9.0" y=".25" width="1" height="2.75"/><rect x="10.5" y="-3" width="1" height="2.75"/><rect x="10.5" y=".25" width="1" height="2.75"/><rect x="12.0" y="-3" width="1" height="2.75"/><rect x="12.0" y=".25" width="1" height="2.75"/></g></svg><div><b>เกาหลีใต้</b><span>ต้นทางเทคโนโลยี FIR และเวทีรางวัลสิ่งประดิษฐ์และนวัตกรรมนานาชาติ ปี 2018 ณ กรุงโซล</span></div></div>
+   <div class="lg"><img src="assets/opt/cert-health.webp" alt="FIR • ORM • TeloAge • LipoTect • AbsoMaxx" /></div></div><div class="folio">09</div></section>
+        <section class="page back ph1" data-page="10"><div class="bg" style="background-image:url('assets/opt/lively-dna.webp')"></div><div class="glow"></div>
+  <div class="no">01</div><div class="cat">Cellular Anti-Aging<br/>Longevity</div>
+  <div class="pk"><img src="assets/opt/p-lively-box.webp" alt="Lively Phyto Telo Gena" /><img src="assets/opt/p-lively-sachet.webp" alt="Lively Phyto Telo Gena" style="max-height:86%" /></div><div class="sh"></div>
+  <h2 class="nm">Lively Phyto Telo Gena</h2><div class="th">ไลฟ์ลี่ ไฟโต เทโล จีน่า • นวัตกรรมแห่งการชะลอวัยระดับเซลล์</div><div class="gl"></div>
+  <div class="tags"><span>TeloAge™</span><span>LipoTect™</span><span>AbsoMaxx™</span><span>Telo99™</span></div>
+  <div class="crt"><img src="assets/opt/cert-health.webp" alt="มาตรฐานและการรับรอง" /></div><div class="folio">10</div></section>
+      </div>
+      <div class="leaf" data-leaf="5">
+        <section class="page front pd tight" data-page="11"><div class="rh"><span>Product 01</span><b>Lively Phyto Telo Gena</b></div>
+  <div class="in"><div class="eb">Product 01 — Details</div><div class="pn">Lively Phyto Telo Gena</div>
+   <svg class="art top" viewBox="0 0 503 92" aria-hidden="true"><path d="M0 50 C21.0 50.0 21.0 36.0 41.9 36.0 C83.8 36.0 83.8 54.0 125.8 54.0 C167.7 54.0 167.7 36.0 209.6 36.0 C251.5 36.0 251.5 54.0 293.4 54.0 C335.3 54.0 335.3 36.0 377.2 36.0 C419.2 36.0 419.2 54.0 461.1 54.0 C482.0 54.0 482.0 40.0 503 40.0" fill="none" stroke="#c9a63c" stroke-width="1.2" stroke-dasharray="1 5" stroke-linecap="round"/><circle cx="83.8" cy="23.0" r="1.8" fill="#c9a63c" stroke="none"/><circle cx="167.7" cy="63.0" r="1.8" fill="#c9a63c" stroke="none"/><circle cx="251.5" cy="23.0" r="1.8" fill="#c9a63c" stroke="none"/><circle cx="335.3" cy="63.0" r="1.8" fill="#c9a63c" stroke="none"/><circle cx="419.2" cy="23.0" r="1.8" fill="#c9a63c" stroke="none"/><g stroke="#3b0f54" stroke-width="1.35" fill="none" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(41.9 36)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M-8-18C-8-8 8-8 8 0S-8 8-8 18"/><path d="M8-18C8-8-8-8-8 0S8 8 8 18"/><path d="M-6-13H6M-6 13H6M-4-4.5H4M-4 4.5H4"/></g></g><g transform="translate(125.8 54)"><circle r="25" fill="#fff" stroke="none"/><g><g stroke-width="4.2"><path d="M-9-15c0 7 5 11 9 15c4 4 9 8 9 15"/><path d="M9-15c0 7-5 11-9 15c-4 4-9 8-9 15"/></g></g></g><g transform="translate(209.6 36)"><circle r="25" fill="#fff" stroke="none"/><g><circle r="16"/><circle cx="-3" cy="-2" r="6"/><circle cx="8" cy="7" r="1.5"/><circle cx="6" cy="-9" r="1.2"/><circle cx="-8" cy="9" r="1.2"/></g></g><g transform="translate(293.4 54)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M-14 17h26M-6 17a13 13 0 0 0 8-23"/><g transform="rotate(-25 -3 -7)"><rect x="-7" y="-17" width="8" height="17" rx="2"/><path d="M-3 0v4"/></g><path d="M-13 9h11"/></g></g><g transform="translate(377.2 36)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M0-17l14 5v9c0 9-6 15-14 19c-8-4-14-10-14-19v-9z"/><path d="M-6 0l4.5 4.5L7-5"/></g></g><g transform="translate(461.1 54)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M-3-14c1 7 5 11 12 12c-7 1-11 5-12 12c-1-7-5-11-12-12c7-1 11-5 12-12z"/><path d="M12 6c.5 3 2 4.5 5 5c-3 .5-4.5 2-5 5c-.5-3-2-4.5-5-5c3-.5 4.5-2 5-5z"/></g></g></g></svg>
+   <div class="sec">นวัตกรรม 5 ระดับโลก</div><div class="chips"><span><b>FIR TeloAge™</b> ปรับสมดุลพลังงานระดับเซลล์</span><span><b>LipoTect™</b> ดูดซึมดี ออกฤทธิ์เต็มประสิทธิภาพ</span><span><b>AbsoMaxx™</b> เพิ่มการดูดซึมสูงสุด</span><span><b>Telo99™</b> ปกป้องเทโลเมียร์</span><span><b>Nutrient Synergy</b> สารสกัดธรรมชาติเข้มข้น</span></div>
+   <div class="sec">ส่วนประกอบสำคัญ <small>มากกว่า 8 ชนิด คัดสรรสารสกัดคุณภาพสูง</small></div>
+   <ul class="ing c2"><li><div><b>สารสกัดจากเมล่อน</b><span>อุดมด้วยสารต้านอนุมูลอิสระ ลดการเสื่อมของเซลล์</span></div></li><li><div><b>โคเอนไซม์ Q10</b><span>เพิ่มพลังงานให้เซลล์ ชะลอความเสื่อมของร่างกาย</span></div></li><li><div><b>สารสกัดใบแปะก๊วย</b><span>ช่วยการไหลเวียนเลือด บำรุงสมอง ความจำ</span></div></li><li><div><b>สารสกัดจากผิวองุ่น</b><span>ช่วยชะลอวัย ฟื้นฟูคอลลาเจน บำรุงผิวพรรณ</span></div></li><li><div><b>สารสกัดจากเปลือกสน</b><span>เสริมภูมิคุ้มกัน ช่วยปกป้องเซลล์</span></div></li><li><div><b>สารสกัดโกจิเบอร์รี่</b><span>อุดมด้วยวิตามินและแร่ธาตุ บำรุงสายตา ผิวพรรณ</span></div></li><li><div><b>สารสกัดซีบัคธอร์น</b><span>วิตามินซีสูง ฟื้นฟูความชุ่มชื้นให้ผิว</span></div></li><li><div><b>สารสกัดแบล็คองุ่น</b><span>อุดมด้วยแอนโทไซยานิน เสริมการไหลเวียนโลหิต</span></div></li></ul>
+   <div class="sec">คุณสมบัติและผลลัพธ์เด่น</div>
+   <div class="bn"><div><i>01</i><div><b>ปกป้องสายเทโลเมียร์ ชะลอความเสื่อมของเซลล์</b></div></div><div><i>02</i><div><b>กระตุ้นการซ่อมแซมเซลล์เก่า</b></div></div><div><i>03</i><div><b>การไหลเวียนเลือดดีขึ้น</b></div></div><div><i>04</i><div><b>ดูดซึมสารอาหารระดับเซลล์มีประสิทธิภาพ</b></div></div><div><i>05</i><div><b>ฟื้นฟูผิวพรรณสดใส ลดเลือนสัญญาณแห่งวัย</b></div></div><div><i>06</i><div><b>ซองเทใต้ลิ้น 3 กรัม ดูดซึมทันที พกพาสะดวก</b></div></div></div>
+   
+   
+  </div><div class="folio">11</div></section>
+        <section class="page back ph1" data-page="12"><div class="bg" style="background-image:url('assets/opt/colla-fir.webp')"></div><div class="glow"></div>
+  <div class="no">02</div><div class="cat">Beauty<br/>Deep Collagen Hydration</div>
+  <div class="pk"><img src="assets/opt/p-colla.webp" alt="Love Colla" /></div><div class="sh"></div>
+  <h2 class="nm">Love Colla</h2><div class="th">เลิฟ คอลลา • คอลลาเจนพรีเมียม 100,000 มก. ผสานนวัตกรรม FIR</div><div class="gl"></div>
+  <div class="tags"><span>10,000 mg / ซอง</span><span>0% No Sugar</span><span>FIR Innovation</span></div>
+  <div class="crt"><img src="assets/opt/cert-health.webp" alt="มาตรฐานและการรับรอง" /></div><div class="folio">12</div></section>
+      </div>
+      <div class="leaf" data-leaf="6">
+        <section class="page front pd" data-page="13"><div class="rh"><span>Product 02</span><b>Love Colla</b></div>
+  <div class="in"><div class="eb">Product 02 — Details</div><div class="pn">Love Colla</div>
+   <div class="imgs n2" style="--ih:140px"><img src="assets/opt/colla-model.webp" alt="" /><img src="assets/opt/colla-ing16.webp" alt="" /></div>
+   
+   <div class="sec">ส่วนประกอบสำคัญ <small>สารสกัดทรงพลังจากธรรมชาติกว่า 16 ชนิด</small></div>
+   <ul class="ing c2"><li><div><b>Fish Collagen Peptide</b><span>คอลลาเจนเปปไทด์จากปลา 10,000 มก./ซอง</span></div></li><li><div><b>L-Glutathione • L-Arginine</b><span>แอล-กลูตาไธโอน และ แอล-อาร์จินีน</span></div></li><li><div><b>ทับทิม • โรสฮิป</b><span>Pomegranate & Rose Hips Extract</span></div></li><li><div><b>มะขามป้อม • อะเซโรล่าเชอร์รี่</b><span>Emblica & Acerola Cherry Extract</span></div></li><li><div><b>โกจิเบอร์รี่ • เมล็ดองุ่น</b><span>Goji Berry & Grape Seed Extract</span></div></li><li><div><b>สาหร่ายแดง</b><span>Haematococcus Pluvialis Extract</span></div></li><li><div><b>FIR Innovation</b><span>โมเลกุลเล็ก ดูดซึมไว</span></div></li></ul>
+   <div class="sec">คุณสมบัติและผลลัพธ์เด่น</div>
+   <div class="bn"><div><i>01</i><div><b>ผิวกระจ่างใส เรียบเนียน ชุ่มชื้น</b></div></div><div><i>02</i><div><b>ช่วยลดสิว กระชับรูขุมขน</b></div></div><div><i>03</i><div><b>บำรุงเส้นผมและเล็บ</b></div></div><div><i>04</i><div><b>เสริมสร้างกระดูกและข้อต่อให้แข็งแรง</b></div></div><div><i>05</i><div><b>ปราศจากน้ำตาล 0% No Sugar</b></div></div><div><i>06</i><div><b>บรรจุ 10 ซอง/กล่อง รวม 100,000 มก.</b></div></div></div>
+   
+   <svg class="art" viewBox="0 0 503 92" aria-hidden="true"><path d="M0 50 C21.0 50.0 21.0 36.0 41.9 36.0 C83.8 36.0 83.8 54.0 125.8 54.0 C167.7 54.0 167.7 36.0 209.6 36.0 C251.5 36.0 251.5 54.0 293.4 54.0 C335.3 54.0 335.3 36.0 377.2 36.0 C419.2 36.0 419.2 54.0 461.1 54.0 C482.0 54.0 482.0 40.0 503 40.0" fill="none" stroke="#c9a63c" stroke-width="1.2" stroke-dasharray="1 5" stroke-linecap="round"/><circle cx="83.8" cy="23.0" r="1.8" fill="#c9a63c" stroke="none"/><circle cx="167.7" cy="63.0" r="1.8" fill="#c9a63c" stroke="none"/><circle cx="251.5" cy="23.0" r="1.8" fill="#c9a63c" stroke="none"/><circle cx="335.3" cy="63.0" r="1.8" fill="#c9a63c" stroke="none"/><circle cx="419.2" cy="23.0" r="1.8" fill="#c9a63c" stroke="none"/><g stroke="#3b0f54" stroke-width="1.35" fill="none" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(41.9 36)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M-18 0c6-9 16-11 24-6l10-7v26l-10-7c-8 5-18 3-24-6z"/><circle cx="-9" cy="-2" r="1.3"/><path d="M-2-5c2 3 2 7 0 10"/></g></g><g transform="translate(125.8 54)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M0-12l10.5 6v12l-10.5 6l-10.5-6v-12z"/><path d="M10.5-6l5-3M-10.5-6l-5-3M0 12v5"/><circle cx="17.5" cy="-10" r="2"/><circle cx="-17.5" cy="-10" r="2"/><circle cy="19" r="2"/></g></g><g transform="translate(209.6 36)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M0-17s12 13 12 22a12 12 0 0 1-24 0c0-9 12-22 12-22z"/><path d="M-5 7a5 5 0 0 0 4 5"/></g></g><g transform="translate(293.4 54)"><circle r="25" fill="#fff" stroke="none"/><g><circle r="15"/><path d="M-8-3c1.5-2 3.5-2 5 0M3-3c1.5-2 3.5-2 5 0M-6 5c3 4 9 4 12 0"/></g></g><g transform="translate(377.2 36)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M-3-14c1 7 5 11 12 12c-7 1-11 5-12 12c-1-7-5-11-12-12c7-1 11-5 12-12z"/><path d="M12 6c.5 3 2 4.5 5 5c-3 .5-4.5 2-5 5c-.5-3-2-4.5-5-5c3-.5 4.5-2 5-5z"/></g></g><g transform="translate(461.1 54)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M-10-3h20a4 4 0 1 1 4 3a4 4 0 1 1-4 3h-20a4 4 0 1 1-4-3a4 4 0 1 1 4-3z" transform="rotate(-35)"/></g></g></g></svg>
+  </div><div class="folio">13</div></section>
+        <section class="page back ph1" data-page="14"><div class="bg" style="background-image:url('assets/opt/lady-life.webp')"></div><div class="glow"></div>
+  <div class="no">03</div><div class="cat">Women's Wellness<br/>Hormone Balance</div>
+  <div class="pk"><img src="assets/opt/p-lady.webp" alt="Love For Lady" /></div><div class="sh"></div>
+  <h2 class="nm">Love For Lady</h2><div class="th">เลิฟ ฟอ เลดี้ • ฟื้นฟูระบบภายในสุภาพสตรี ด้วย 12 สารสกัดพรีเมียม</div><div class="gl"></div>
+  <div class="tags"><span>12 สารสกัด</span><span>30 แคปซูล</span><span>HALAL • GMP • HACCP</span></div>
+  <div class="crt"></div><div class="folio">14</div></section>
+      </div>
+      <div class="leaf" data-leaf="7">
+        <section class="page front pd" data-page="15"><div class="rh"><span>Product 03</span><b>Love For Lady</b></div>
+  <div class="in"><div class="eb">Product 03 — Details</div><div class="pn">Love For Lady</div>
+   <div class="imgs n2" style="--ih:128px"><img src="assets/opt/lady-life.webp" alt="" /><img src="assets/opt/lady-ing.webp" alt="" /></div>
+   
+   <div class="sec">12 สารสกัดพรีเมียมเพื่อผู้หญิง</div>
+   <ul class="ing"><li><div><b>กลุ่ม 1 ปรับฮอร์โมน</b><span>โสม (Ginseng), ตังกุย (Dong Quai), ถั่วเหลือง (Isoflavones) — ฟื้นฟูผิว ลดปวดประจำเดือน คลายอาการวัยทอง</span></div></li><li><div><b>กลุ่ม 2 ปกป้องระบบภายใน</b><span>ยีสต์เบต้ากลูแคน, Fennel Powder — ลดตกขาว กลิ่นไม่พึงประสงค์</span></div></li><li><div><b>กลุ่ม 3 ฟื้นฟูผิวพรรณ</b><span>สาหร่ายแดง (Astaxanthin), Horsetail, เมล็ดองุ่น, Acerola Cherry, วิตามิน B3 — ชะลอวัย ผิวกระจ่างใส ผมและเล็บแข็งแรง</span></div></li></ul>
+   <div class="sec">คุณสมบัติและผลลัพธ์เด่น</div>
+   <div class="bn"><div><i>01</i><div><b>ฟื้นฟูภายใน ลดปัญหาคันภายใน</b></div></div><div><i>02</i><div><b>ลดการปวดประจำเดือน</b></div></div><div><i>03</i><div><b>ลดการตกขาว กลิ่นภายในดีขึ้น</b></div></div><div><i>04</i><div><b>ลดฝ้า กระ ที่เกิดจากฮอร์โมน</b></div></div><div><i>05</i><div><b>ฟิต กระชับ มั่นใจจากภายใน</b></div></div><div><i>06</i><div><b>ปรับสมดุลฮอร์โมนเพศหญิง คลายอาการวัยทอง</b></div></div></div>
+   <div class="use"><b>วิธีรับประทาน</b> วันละ 1 แคปซูล ก่อนนอน</div>
+   <svg class="art" viewBox="0 0 503 92" aria-hidden="true"><path d="M0 50 C25.1 50.0 25.1 36.0 50.3 36.0 C100.6 36.0 100.6 54.0 150.9 54.0 C201.2 54.0 201.2 36.0 251.5 36.0 C301.8 36.0 301.8 54.0 352.1 54.0 C402.4 54.0 402.4 36.0 452.7 36.0 C477.9 36.0 477.9 22.0 503 22.0" fill="none" stroke="#c9a63c" stroke-width="1.2" stroke-dasharray="1 5" stroke-linecap="round"/><circle cx="100.6" cy="23.0" r="1.8" fill="#c9a63c" stroke="none"/><circle cx="201.2" cy="63.0" r="1.8" fill="#c9a63c" stroke="none"/><circle cx="301.8" cy="23.0" r="1.8" fill="#c9a63c" stroke="none"/><circle cx="402.4" cy="63.0" r="1.8" fill="#c9a63c" stroke="none"/><g stroke="#3b0f54" stroke-width="1.35" fill="none" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(50.3 36)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M0 12c-8-6-8-18 0-26c8 8 8 20 0 26z"/><path d="M0 12c-10 0-17-7-18-16c8 0 13 4 15 9M0 12c10 0 17-7 18-16c-8 0-13 4-15 9"/><path d="M-12 17h24"/></g></g><g transform="translate(150.9 54)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M-14 14c0-18 10-28 28-28c0 18-10 28-28 28z"/><path d="M-14 14l18-18M-4 4h8M-4 4v-8"/></g></g><g transform="translate(251.5 36)"><circle r="25" fill="#fff" stroke="none"/><g><g transform="rotate(-35)"><rect x="-16" y="-7" width="32" height="14" rx="7"/><path d="M0-7v14"/></g></g></g><g transform="translate(352.1 54)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M0 15c-9-7-16-13-16-20a8 8 0 0 1 16-3a8 8 0 0 1 16 3c0 7-7 13-16 20z"/></g></g><g transform="translate(452.7 36)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M8 13a15 15 0 1 1-4-27a12 12 0 0 0 4 27z"/><path d="M13-13v5M10.5-10.5h5"/></g></g></g></svg>
+  </div><div class="folio">15</div></section>
+        <section class="page back ph1" data-page="16"><div class="bg" style="background-image:url('assets/opt/coffee-ing.webp')"></div><div class="glow"></div>
+  <div class="no">04</div><div class="cat">Healthy Coffee<br/>39 in 1</div>
+  <div class="pk"><img src="assets/opt/p-coffee.webp" alt="Lover Coffee 39 in 1" /></div><div class="sh"></div>
+  <h2 class="nm">Lover Coffee 39 in 1</h2><div class="th">เลิฟ คอฟฟี่ • กาแฟเพื่อสุขภาพ อาราบิก้าบราซิล ผสมเมล็ดเทียนดำ</div><div class="gl"></div>
+  <div class="tags"><span>Arabica Brazil</span><span>0% Cholesterol</span><span>60 kcal / ซอง</span><span>HALAL</span></div>
+  <div class="crt"></div><div class="folio">16</div></section>
+      </div>
+      <div class="leaf" data-leaf="8">
+        <section class="page front pd" data-page="17"><div class="rh"><span>Product 04</span><b>Lover Coffee 39 in 1</b></div>
+  <div class="in"><div class="eb">Product 04 — Details</div><div class="pn">Lover Coffee 39 in 1</div>
+   <div class="imgs n2" style="--ih:155px"><img src="assets/opt/coffee-cup.webp" alt="" /><img src="assets/opt/coffee-ing.webp" alt="" /></div>
+   
+   <div class="sec">ส่วนประกอบสำคัญ <small>รวมสารสกัด 39 ชนิดในซองเดียว</small></div>
+   <ul class="ing"><li><div><b>เมล็ดเทียนดำ (Cumin)</b><span>สมุนไพรเด่นประจำสูตร</span></div></li><li><div><b>เห็ดหลินจือ • โสม • ตังกุย</b></div></li><li><div><b>วีทกราส • แคลเซียม อะมิโน คีเลต</b></div></li><li><div><b>สารสกัดหญ้าหวาน</b><span>ให้ความหวานแทนน้ำตาล</span></div></li></ul>
+   <div class="sec">คุณสมบัติและผลลัพธ์เด่น</div>
+   <div class="bn"><div><i>01</i><div><b>ช่วยเสริมสร้างภูมิคุ้มกัน</b></div></div><div><i>02</i><div><b>ช่วยระบบขับถ่ายให้ดีขึ้น</b></div></div><div><i>03</i><div><b>ช่วยการทำงานของระบบประสาทและสมอง</b></div></div><div><i>04</i><div><b>บำรุงสายตาและการมองเห็น</b></div></div><div><i>05</i><div><b>ช่วยเพิ่มการเผาผลาญ</b></div></div><div><i>06</i><div><b>เสริมสร้างพลังงานแก่ร่างกาย</b></div></div><div><i>07</i><div><b>0% คอเลสเตอรอล ไม่มีน้ำตาลทราย</b></div></div><div><i>08</i><div><b>รสชาติกลมกล่อม บรรจุ 10 ซอง/ห่อ</b></div></div></div>
+   
+   <svg class="art" viewBox="0 0 503 92" aria-hidden="true"><path d="M0 50 C25.1 50.0 25.1 36.0 50.3 36.0 C100.6 36.0 100.6 54.0 150.9 54.0 C201.2 54.0 201.2 36.0 251.5 36.0 C301.8 36.0 301.8 54.0 352.1 54.0 C402.4 54.0 402.4 36.0 452.7 36.0 C477.9 36.0 477.9 22.0 503 22.0" fill="none" stroke="#c9a63c" stroke-width="1.2" stroke-dasharray="1 5" stroke-linecap="round"/><circle cx="100.6" cy="23.0" r="1.8" fill="#c9a63c" stroke="none"/><circle cx="201.2" cy="63.0" r="1.8" fill="#c9a63c" stroke="none"/><circle cx="301.8" cy="23.0" r="1.8" fill="#c9a63c" stroke="none"/><circle cx="402.4" cy="63.0" r="1.8" fill="#c9a63c" stroke="none"/><g stroke="#3b0f54" stroke-width="1.35" fill="none" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(50.3 36)"><circle r="25" fill="#fff" stroke="none"/><g><g transform="rotate(25)"><ellipse rx="10" ry="15"/><path d="M0-15c6 5-6 12 0 18s0 8 0 12"/></g></g></g><g transform="translate(150.9 54)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M-14-2h24v6a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10z"/><path d="M10 0h3a4.5 4.5 0 0 1 0 9h-4M-17 17h30"/><path d="M-6-8c-2-3 2-4 0-8M2-8c-2-3 2-4 0-8"/></g></g><g transform="translate(251.5 36)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M-14 14c0-18 10-28 28-28c0 18-10 28-28 28z"/><path d="M-14 14l18-18M-4 4h8M-4 4v-8"/></g></g><g transform="translate(352.1 54)"><circle r="25" fill="#fff" stroke="none"/><g><circle r="7"/><path d="M0-17v5M0 12v5M-17 0h5M12 0h5M-12-12l3.5 3.5M8.5 8.5l3.5 3.5M12-12l-3.5 3.5M-8.5 8.5l-3.5 3.5"/></g></g><g transform="translate(452.7 36)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M3-18l-13 20h9l-3 16l14-21h-9z"/></g></g></g></svg>
+  </div><div class="folio">17</div></section>
+        <section class="page back ph1" data-page="18"><div class="bg" style="background-image:url('assets/opt/2x-ing.webp')"></div><div class="glow"></div>
+  <div class="no">05</div><div class="cat">Men's Vitality<br/>Power</div>
+  <div class="pk"><img src="assets/opt/p-2x.webp" alt="2X" /></div><div class="sh"></div>
+  <h2 class="nm">2X</h2><div class="th">ทูเอ็กซ์ • ผู้ช่วยดูแลสุขภาพที่ผู้ชายวางใจ สารสกัดธรรมชาติ 7 ชนิด</div><div class="gl"></div>
+  <div class="tags"><span>7 พลังธรรมชาติ</span><span>10 เม็ด / 12 กรัม</span><span>HALAL</span></div>
+  <div class="crt"></div><div class="folio">18</div></section>
+      </div>
+      <div class="leaf" data-leaf="9">
+        <section class="page front pd" data-page="19"><div class="rh"><span>Product 05</span><b>2X</b></div>
+  <div class="in"><div class="eb">Product 05 — Details</div><div class="pn">2X</div>
+   <div class="imgs n2" style="--ih:165px"><img src="assets/opt/2x-man.webp" alt="" /><img src="assets/opt/2x-ing.webp" alt="" /></div>
+   
+   <div class="sec">สารสกัดธรรมชาติ 7 ชนิด</div>
+   <ul class="ing"><li><div><b>เห็ดหลินจือ • โสม • กระชายดำ</b><span>ช่วยกระตุ้นการไหลเวียนโลหิต ลดอาการอ่อนเพลีย</span></div></li><li><div><b>ถั่งเช่า</b></div></li><li><div><b>ซิงค์คีเลต • หอยนางรม</b></div></li><li><div><b>แอล-คาร์นิทีน</b></div></li></ul>
+   <div class="sec">7 พลังจากธรรมชาติ</div>
+   <div class="bn"><div><i>01</i><div><b>เพิ่มพลังงาน</b></div></div><div><i>02</i><div><b>ช่วยการไหลเวียนเลือด</b></div></div><div><i>03</i><div><b>เสริมภูมิคุ้มกัน</b></div></div><div><i>04</i><div><b>ฟื้นฟูร่างกาย</b></div></div><div><i>05</i><div><b>บำรุงสมอง</b></div></div><div><i>06</i><div><b>เพิ่มความกระฉับกระเฉง</b></div></div><div><i>07</i><div><b>ฟื้นฟูความสดชื่น บำรุงร่างกาย</b></div></div><div><i>08</i><div><b>สมุนไพรธรรมชาติ</b></div></div></div>
+   
+   <svg class="art" viewBox="0 0 503 92" aria-hidden="true"><path d="M0 50 C25.1 50.0 25.1 36.0 50.3 36.0 C100.6 36.0 100.6 54.0 150.9 54.0 C201.2 54.0 201.2 36.0 251.5 36.0 C301.8 36.0 301.8 54.0 352.1 54.0 C402.4 54.0 402.4 36.0 452.7 36.0 C477.9 36.0 477.9 22.0 503 22.0" fill="none" stroke="#c9a63c" stroke-width="1.2" stroke-dasharray="1 5" stroke-linecap="round"/><circle cx="100.6" cy="23.0" r="1.8" fill="#c9a63c" stroke="none"/><circle cx="201.2" cy="63.0" r="1.8" fill="#c9a63c" stroke="none"/><circle cx="301.8" cy="23.0" r="1.8" fill="#c9a63c" stroke="none"/><circle cx="402.4" cy="63.0" r="1.8" fill="#c9a63c" stroke="none"/><g stroke="#3b0f54" stroke-width="1.35" fill="none" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(50.3 36)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M-17 0a17 13 0 0 1 34 0z"/><path d="M-5 0v10a5 5 0 0 0 10 0V0"/><circle cx="-6" cy="-6" r="1.5"/><circle cx="5" cy="-8" r="1.5"/><path d="M-12 17h24"/></g></g><g transform="translate(150.9 54)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M-14 14c0-18 10-28 28-28c0 18-10 28-28 28z"/><path d="M-14 14l18-18M-4 4h8M-4 4v-8"/></g></g><g transform="translate(251.5 36)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M3-18l-13 20h9l-3 16l14-21h-9z"/></g></g><g transform="translate(352.1 54)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M-19 2h8l3-9l5 18l4-13l2 4h16"/></g></g><g transform="translate(452.7 36)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M-9 0h18M-9-8v16M-14-5v10M9-8v16M14-5v10"/></g></g></g></svg>
+  </div><div class="folio">19</div></section>
+        <section class="page back ph1" data-page="20"><div class="bg" style="background-image:url('assets/opt/midas888-roots.webp')"></div><div class="glow"></div>
+  <div class="no">06</div><div class="cat">Soil &amp; Root<br/>Enhancer</div>
+  <div class="pk"><img src="assets/opt/p-midas888.webp" alt="MIDAS-888" /></div><div class="sh"></div>
+  <h2 class="nm">MIDAS-888</h2><div class="th">ไมดาส-888 • สารเสริมประสิทธิภาพพืช Natural A+ Technology</div><div class="gl"></div>
+  <div class="tags"><span>NAA (ออกซิน) ธรรมชาติ</span><span>ฟื้นฟูดิน</span><span>Product of Thailand</span></div>
+  <div class="crt"><img src="assets/opt/cert-agri.webp" alt="มาตรฐานและการรับรอง" /></div><div class="folio">20</div></section>
+      </div>
+      <div class="leaf" data-leaf="10">
+        <section class="page front pd" data-page="21"><div class="rh"><span>Product 06</span><b>MIDAS-888</b></div>
+  <div class="in"><div class="eb">Product 06 — Details</div><div class="pn">MIDAS-888</div>
+   <div class="imgs n2" style="--ih:112px"><img src="assets/opt/midas888-paddy.webp" alt="" /><img src="assets/opt/midas888-roots.webp" alt="" /></div>
+   
+   <div class="sec">ส่วนประกอบสำคัญ</div>
+   <ul class="ing"><li><div><b>ฮิวมิก แอซิด</b></div><em>40%</em></li><li><div><b>ซีวีด เอ็กแทร็กต์</b></div><em>30%</em></li><li><div><b>ฟูลวิก แอซิด</b></div><em>30%</em></li><li><div><b>NAA (ออกซิน) ธรรมชาติ</b><span>ฮอร์โมนในกลุ่มที่พืชต้องการ</span></div></li></ul>
+   <div class="sec">คุณสมบัติ</div>
+   <div class="bn"><div><i>01</i><div><b>ส่งเสริมการเจริญเติบโตของพืช ได้ทั้งทางใบและดิน</b></div></div><div><i>02</i><div><b>ฟื้นฟูดิน เพิ่มอินทรียวัตถุ ปรับปรุงคุณภาพดิน</b></div></div><div><i>03</i><div><b>ปรับโครงสร้างดินให้ร่วนซุย กระตุ้นรากใหม่</b></div></div><div><i>04</i><div><b>พืชดูดสารอาหารจากดินได้ดีขึ้น</b></div></div><div><i>05</i><div><b>กระตุ้นการแตกใบอ่อน ฟื้นฟูต้นหลังเก็บเกี่ยว</b></div></div><div><i>06</i><div><b>ปรับสมดุลพืช ทั้งราก ลำต้น ใบ ดอก และผล</b></div></div></div>
+   <div class="use"><b>วิธีใช้</b> ผสมน้ำ ฉีดพ่นเป็นละอองฝอยให้ทั่วบริเวณใบหรือลำต้น ทุก ๆ 10–15 วัน ใช้ได้กับพืชไร่ พืชสวน ไม้ดอก ไม้ประดับ</div>
+   <svg class="art" viewBox="0 0 503 92" aria-hidden="true"><path d="M0 50 C25.1 50.0 25.1 36.0 50.3 36.0 C100.6 36.0 100.6 54.0 150.9 54.0 C201.2 54.0 201.2 36.0 251.5 36.0 C301.8 36.0 301.8 54.0 352.1 54.0 C402.4 54.0 402.4 36.0 452.7 36.0 C477.9 36.0 477.9 22.0 503 22.0" fill="none" stroke="#c9a63c" stroke-width="1.2" stroke-dasharray="1 5" stroke-linecap="round"/><circle cx="100.6" cy="23.0" r="1.8" fill="#c9a63c" stroke="none"/><circle cx="201.2" cy="63.0" r="1.8" fill="#c9a63c" stroke="none"/><circle cx="301.8" cy="23.0" r="1.8" fill="#c9a63c" stroke="none"/><circle cx="402.4" cy="63.0" r="1.8" fill="#c9a63c" stroke="none"/><g stroke="#3b0f54" stroke-width="1.35" fill="none" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(50.3 36)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M-18 2c6-4 12 4 18 0s12 4 18 0M-18 9c6-4 12 4 18 0s12 4 18 0M-18 16c6-4 12 4 18 0s12 4 18 0"/><path d="M0 0v-10M0-6c-5 0-7-3-7-7c5 0 7 3 7 7zM0-8c4 0 6-2 6-6"/></g></g><g transform="translate(150.9 54)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M0-18V2"/><path d="M0-10c5 0 8-3 8-8M0-6c-5 0-8-3-8-8"/><path d="M-18 2h36"/><path d="M0 2v14M0 6c-6 2-9 6-10 11M0 6c6 2 9 6 10 11M0 10l-4 7M0 10l4 7"/></g></g><g transform="translate(251.5 36)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M0 18V-2"/><path d="M0 2c0-9-6-13-15-13c0 9 6 13 15 13z"/><path d="M0-2c0-8 5-12 14-12c0 8-5 12-14 12z"/><path d="M-10 18h20"/></g></g><g transform="translate(352.1 54)"><circle r="25" fill="#fff" stroke="none"/><g><circle r="7"/><path d="M0-17v5M0 12v5M-17 0h5M12 0h5M-12-12l3.5 3.5M8.5 8.5l3.5 3.5M12-12l-3.5 3.5M-8.5 8.5l-3.5 3.5"/></g></g><g transform="translate(452.7 36)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M0-17s12 13 12 22a12 12 0 0 1-24 0c0-9 12-22 12-22z"/><path d="M-5 7a5 5 0 0 0 4 5"/></g></g></g></svg>
+  </div><div class="folio">21</div></section>
+        <section class="page back ph1" data-page="22"><div class="bg" style="background-image:url('assets/opt/amino-orchard.webp')"></div><div class="glow"></div>
+  <div class="no">07</div><div class="cat">Liquid Amino<br/>Booster • 1 L</div>
+  <div class="pk"><img src="assets/opt/p-amino.webp" alt="MIDAS AMINO" /></div><div class="sh"></div>
+  <h2 class="nm">MIDAS AMINO</h2><div class="th">ไมดาส อะมิโน • สารเพิ่มประสิทธิภาพพืชชนิดน้ำ ปริมาตรสุทธิ 1 ลิตร</div><div class="gl"></div>
+  <div class="tags"><span>กรดอะมิโนจำเป็น</span><span>เร่งการออกดอก</span><span>เพิ่มคุณภาพผลผลิต</span></div>
+  <div class="crt"><img src="assets/opt/cert-agri.webp" alt="มาตรฐานและการรับรอง" /></div><div class="folio">22</div></section>
+      </div>
+      <div class="leaf" data-leaf="11">
+        <section class="page front pd" data-page="23"><div class="rh"><span>Product 07</span><b>MIDAS AMINO</b></div>
+  <div class="in"><div class="eb">Product 07 — Details</div><div class="pn">MIDAS AMINO</div>
+   <div class="imgs n2" style="--ih:128px"><img src="assets/opt/amino-orchard.webp" alt="" /><img src="assets/opt/amino-cells-c.webp" alt="" /></div>
+   
+   <div class="sec">ส่วนประกอบสำคัญ</div>
+   <ul class="ing"><li><div><b>ซีวีด เอ็กแทร็กต์</b></div><em>13%</em></li><li><div><b>อะมิโน</b></div><em>13%</em></li><li><div><b>ไกลซีน</b></div><em>6%</em></li><li><div><b>ฟูลวิก แอซิด</b></div><em>5.5%</em></li></ul>
+   <div class="sec">คุณสมบัติและประโยชน์</div>
+   <div class="bn"><div><i>01</i><div><b>โตไวรอบด้าน</b><span>เร่งการสร้างเซลล์ใหม่ ทั้งราก ลำต้น ใบ ดอก และผล</span></div></div><div><i>02</i><div><b>แข็งแรง ทนโรค</b><span>เสริมสร้างผนังเซลล์ ทนทานต่อโรค แมลง และสภาพอากาศ</span></div></div><div><i>03</i><div><b>ดอกดก ผลดี</b><span>กระตุ้นการออกดอกและติดผล เพิ่มปริมาณผลผลิต</span></div></div><div><i>04</i><div><b>รสชาติเยี่ยม ได้น้ำหนัก</b><span>ผลผลิตหวาน หอม เนื้อแน่น น้ำหนักดี</span></div></div><div><i>05</i><div><b>ทนสภาวะเครียด</b><span>ทนความร้อน ความแห้งแล้ง และความเค็ม</span></div></div><div><i>06</i><div><b>เร่งการฟื้นตัว</b><span>หลังเก็บเกี่ยว หรือหลังถูกแมลงกัดกิน</span></div></div></div>
+   
+   <svg class="art" viewBox="0 0 503 92" aria-hidden="true"><path d="M0 50 C25.1 50.0 25.1 36.0 50.3 36.0 C100.6 36.0 100.6 54.0 150.9 54.0 C201.2 54.0 201.2 36.0 251.5 36.0 C301.8 36.0 301.8 54.0 352.1 54.0 C402.4 54.0 402.4 36.0 452.7 36.0 C477.9 36.0 477.9 22.0 503 22.0" fill="none" stroke="#c9a63c" stroke-width="1.2" stroke-dasharray="1 5" stroke-linecap="round"/><circle cx="100.6" cy="23.0" r="1.8" fill="#c9a63c" stroke="none"/><circle cx="201.2" cy="63.0" r="1.8" fill="#c9a63c" stroke="none"/><circle cx="301.8" cy="23.0" r="1.8" fill="#c9a63c" stroke="none"/><circle cx="402.4" cy="63.0" r="1.8" fill="#c9a63c" stroke="none"/><g stroke="#3b0f54" stroke-width="1.35" fill="none" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(50.3 36)"><circle r="25" fill="#fff" stroke="none"/><g><circle cx="-10" cy="6" r="6"/><circle cx="10" cy="6" r="6"/><circle cx="0" cy="-10" r="5"/><path d="M-6.8 1l3.7-6.3M6.8 1l-3.7-6.3M-4 6h8"/></g></g><g transform="translate(150.9 54)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M0 18V-2"/><path d="M0 2c0-9-6-13-15-13c0 9 6 13 15 13z"/><path d="M0-2c0-8 5-12 14-12c0 8-5 12-14 12z"/><path d="M-10 18h20"/></g></g><g transform="translate(251.5 36)"><circle r="25" fill="#fff" stroke="none"/><g><circle r="4"/><path d="M0-4c-5-4-5-11 0-13c5 2 5 9 0 13M4 0c4-5 11-5 13 0c-2 5-9 5-13 0M0 4c5 4 5 11 0 13c-5-2-5-9 0-13M-4 0c-4 5-11 5-13 0c2-5 9-5 13 0"/></g></g><g transform="translate(352.1 54)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M0-8c-10-6-18 2-15 12c2 8 9 14 15 10c6 4 13-2 15-10c3-10-5-18-15-12z"/><path d="M0-8c0-4 2-7 5-9"/><path d="M2-13c4-4 9-3 10-1c-3 3-7 4-10 1z"/></g></g><g transform="translate(452.7 36)"><circle r="25" fill="#fff" stroke="none"/><g><circle r="7"/><path d="M0-17v5M0 12v5M-17 0h5M12 0h5M-12-12l3.5 3.5M8.5 8.5l3.5 3.5M12-12l-3.5 3.5M-8.5 8.5l-3.5 3.5"/></g></g></g></svg>
+  </div><div class="folio">23</div></section>
+        <section class="page back ph1" data-page="24"><div class="bg" style="background-image:url('assets/opt/chitosan-dew.webp')"></div><div class="glow"></div>
+  <div class="no">08</div><div class="cat">Chitosan<br/>Bio-Shield • 1 L</div>
+  <div class="pk"><img src="assets/opt/p-chitosan.webp" alt="MIDAS CHITOSAN+" /></div><div class="sh"></div>
+  <h2 class="nm">MIDAS CHITOSAN+</h2><div class="th">ไมดาส ไคโตซาน • สมานแผลพืชและปรับปรุงดิน ปริมาตรสุทธิ 1 ลิตร</div><div class="gl"></div>
+  <div class="tags"><span>สารจับใบ</span><span>ภูมิคุ้มกันพืช</span><span>ปรับปรุงคุณภาพดิน</span></div>
+  <div class="crt"><img src="assets/opt/cert-agri.webp" alt="มาตรฐานและการรับรอง" /></div><div class="folio">24</div></section>
+      </div>
+      <div class="leaf" data-leaf="12">
+        <section class="page front pd" data-page="25"><div class="rh"><span>Product 08</span><b>MIDAS CHITOSAN+</b></div>
+  <div class="in"><div class="eb">Product 08 — Details</div><div class="pn">MIDAS CHITOSAN+</div>
+   <div class="imgs n2" style="--ih:128px"><img src="assets/opt/chitosan-dew.webp" alt="" /><img src="assets/opt/chitosan-shield.webp" alt="" /></div>
+   
+   <div class="sec">ส่วนประกอบสำคัญ</div>
+   <ul class="ing"><li><div><b>ไคโตซาน</b></div><em>15%</em></li><li><div><b>ซิตริก แอซิด</b></div><em>8.5%</em></li><li><div><b>ไกลซีน</b></div><em>6.5%</em></li><li><div><b>แอสคอร์บิก แอซิด</b></div><em>1,500 mg</em></li></ul>
+   <div class="sec">คุณสมบัติและประโยชน์</div>
+   <div class="bn"><div><i>01</i><div><b>โตไว สมานแผลเร็ว</b><span>กระตุ้นการแบ่งเซลล์ ช่วยให้พืชฟื้นตัวได้เร็ว</span></div></div><div><i>02</i><div><b>ดินดี รากเดินสะดวก</b><span>ดินร่วนซุย อุ้มน้ำดี เพิ่มจุลินทรีย์ที่มีประโยชน์</span></div></div><div><i>03</i><div><b>กินอาหารเก่ง</b><span>ดูดซึมสารอาหารจากดินได้เต็มที่ ให้ผลผลิตสูง</span></div></div><div><i>04</i><div><b>จับใบดีเยี่ยม</b><span>ช่วยให้สารเกาะติดใบได้นานขึ้น</span></div></div><div><i>05</i><div><b>เสริมภูมิคุ้มกันพืช</b><span>ลดปัญหาโรคเชื้อราและแมลงศัตรูพืช</span></div></div><div><i>06</i><div><b>ปรับปรุงคุณภาพดิน</b><span>ปรับโครงสร้างดินให้เหมาะกับการเพาะปลูก</span></div></div></div>
+   
+   <svg class="art" viewBox="0 0 503 92" aria-hidden="true"><path d="M0 50 C25.1 50.0 25.1 36.0 50.3 36.0 C100.6 36.0 100.6 54.0 150.9 54.0 C201.2 54.0 201.2 36.0 251.5 36.0 C301.8 36.0 301.8 54.0 352.1 54.0 C402.4 54.0 402.4 36.0 452.7 36.0 C477.9 36.0 477.9 22.0 503 22.0" fill="none" stroke="#c9a63c" stroke-width="1.2" stroke-dasharray="1 5" stroke-linecap="round"/><circle cx="100.6" cy="23.0" r="1.8" fill="#c9a63c" stroke="none"/><circle cx="201.2" cy="63.0" r="1.8" fill="#c9a63c" stroke="none"/><circle cx="301.8" cy="23.0" r="1.8" fill="#c9a63c" stroke="none"/><circle cx="402.4" cy="63.0" r="1.8" fill="#c9a63c" stroke="none"/><g stroke="#3b0f54" stroke-width="1.35" fill="none" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(50.3 36)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M0-17s12 13 12 22a12 12 0 0 1-24 0c0-9 12-22 12-22z"/><path d="M-5 7a5 5 0 0 0 4 5"/></g></g><g transform="translate(150.9 54)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M-14 14c0-18 10-28 28-28c0 18-10 28-28 28z"/><path d="M-14 14l18-18M-4 4h8M-4 4v-8"/></g></g><g transform="translate(251.5 36)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M0-17l14 5v9c0 9-6 15-14 19c-8-4-14-10-14-19v-9z"/><path d="M-6 0l4.5 4.5L7-5"/></g></g><g transform="translate(352.1 54)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M0-18V2"/><path d="M0-10c5 0 8-3 8-8M0-6c-5 0-8-3-8-8"/><path d="M-18 2h36"/><path d="M0 2v14M0 6c-6 2-9 6-10 11M0 6c6 2 9 6 10 11M0 10l-4 7M0 10l4 7"/></g></g><g transform="translate(452.7 36)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M0 18V-2"/><path d="M0 2c0-9-6-13-15-13c0 9 6 13 15 13z"/><path d="M0-2c0-8 5-12 14-12c0 8-5 12-14 12z"/><path d="M-10 18h20"/></g></g></g></svg>
+  </div><div class="folio">25</div></section>
+        <section class="page back ph1" data-page="26"><div class="bg" style="background-image:url('assets/opt/turbo-minerals.webp')"></div><div class="glow"></div>
+  <div class="no">09</div><div class="cat">Soil Conditioner<br/>50 kg</div>
+  <div class="pk"><img src="assets/opt/p-turbo.webp" alt="Power Turbo Plus+" /></div><div class="sh"></div>
+  <h2 class="nm">Power Turbo Plus+</h2><div class="th">พาวเวอร์ เทอร์โบ พลัส • สารเสริมประสิทธิภาพพืชชนิดเม็ด น้ำหนักสุทธิ 50 กิโลกรัม</div><div class="gl"></div>
+  <div class="tags"><span>กระสอบ 50 กก.</span><span>ปรับกรด-ด่าง</span><span>ลดต้นทุนปุ๋ย</span></div>
+  <div class="crt"><img src="assets/opt/cert-agri.webp" alt="มาตรฐานและการรับรอง" /></div><div class="folio">26</div></section>
+      </div>
+      <div class="leaf" data-leaf="13">
+        <section class="page front pd" data-page="27"><div class="rh"><span>Product 09</span><b>Power Turbo Plus+</b></div>
+  <div class="in"><div class="eb">Product 09 — Details</div><div class="pn">Power Turbo Plus+</div>
+   <div class="imgs n2" style="--ih:108px"><img src="assets/opt/turbo-soil.webp" alt="" /><img src="assets/opt/turbo-minerals.webp" alt="" /></div>
+   
+   <div class="sec">ส่วนประกอบสำคัญ</div>
+   <ul class="ing"><li><div><b>ปูนมาร์ล</b><span>ปรับโครงสร้างดิน ปรับสภาพความเป็นกรด-ด่าง</span></div><em>40%</em></li><li><div><b>คาร์บอนแบล็ค</b><span>เพิ่มการดูดซึมธาตุอาหาร เก็บความชื้นในดิน</span></div><em>40%</em></li><li><div><b>ฮิวมิค แอซิด</b><span>ปรับปรุงโครงสร้างดิน กระตุ้นการเจริญเติบโตของราก</span></div><em>10%</em></li><li><div><b>โดโลไมท์</b><span>ปรับสมดุลความเป็นกรด-ด่าง</span></div><em>10%</em></li></ul>
+   <div class="sec">คุณประโยชน์</div>
+   <div class="bn"><div><i>01</i><div><b>ปรับค่าความเป็นกรด-ด่างของดิน</b></div></div><div><i>02</i><div><b>ปรับปรุงโครงสร้างดิน</b></div></div><div><i>03</i><div><b>เพิ่มการอุ้มน้ำและกักเก็บความชื้น</b></div></div><div><i>04</i><div><b>เพิ่มการดูดซึมธาตุอาหารของพืช</b></div></div><div><i>05</i><div><b>กระตุ้นการเจริญเติบโตของราก</b></div></div><div><i>06</i><div><b>เพิ่มจุลินทรีย์ที่เป็นประโยชน์ในดิน</b></div></div><div><i>07</i><div><b>เพิ่มประสิทธิภาพการใช้ปุ๋ย</b></div></div><div><i>08</i><div><b>เพิ่มคุณภาพของผลผลิต</b></div></div></div>
+   
+   <svg class="art" viewBox="0 0 503 92" aria-hidden="true"><path d="M0 50 C25.1 50.0 25.1 36.0 50.3 36.0 C100.6 36.0 100.6 54.0 150.9 54.0 C201.2 54.0 201.2 36.0 251.5 36.0 C301.8 36.0 301.8 54.0 352.1 54.0 C402.4 54.0 402.4 36.0 452.7 36.0 C477.9 36.0 477.9 22.0 503 22.0" fill="none" stroke="#c9a63c" stroke-width="1.2" stroke-dasharray="1 5" stroke-linecap="round"/><circle cx="100.6" cy="23.0" r="1.8" fill="#c9a63c" stroke="none"/><circle cx="201.2" cy="63.0" r="1.8" fill="#c9a63c" stroke="none"/><circle cx="301.8" cy="23.0" r="1.8" fill="#c9a63c" stroke="none"/><circle cx="402.4" cy="63.0" r="1.8" fill="#c9a63c" stroke="none"/><g stroke="#3b0f54" stroke-width="1.35" fill="none" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(50.3 36)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M-11-10c-4 8-5 16-3 26h28c2-10 1-18-3-26z"/><path d="M-9-10c2-3 2-5 0-8h18c-2 3-2 5 0 8"/><path d="M-4 1h8M-4 6h8"/></g></g><g transform="translate(150.9 54)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M-18 14l4-12l9-3l6 6l2 9zM3 14l3-18l8-4l5 8l-2 14z"/><path d="M-10 6l4 2M10 0l4 3"/></g></g><g transform="translate(251.5 36)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M-16 8a16 16 0 0 1 32 0"/><path d="M0 8l8-11"/><circle cy="8" r="2"/><path d="M-16 14h32M-11-3l2 2M11-3l-2 2M0-8v3"/></g></g><g transform="translate(352.1 54)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M-18 2c6-4 12 4 18 0s12 4 18 0M-18 9c6-4 12 4 18 0s12 4 18 0M-18 16c6-4 12 4 18 0s12 4 18 0"/><path d="M0 0v-10M0-6c-5 0-7-3-7-7c5 0 7 3 7 7zM0-8c4 0 6-2 6-6"/></g></g><g transform="translate(452.7 36)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M0 18V-2"/><path d="M0 2c0-9-6-13-15-13c0 9 6 13 15 13z"/><path d="M0-2c0-8 5-12 14-12c0 8-5 12-14 12z"/><path d="M-10 18h20"/></g></g></g></svg>
+  </div><div class="folio">27</div></section>
+        <section class="page back ph1" data-page="28"><div class="bg" style="background-image:url('assets/opt/superamino-nano.webp')"></div><div class="glow"></div>
+  <div class="no">10</div><div class="cat">Nano Innovation<br/>NSTDA / สวทช.</div>
+  <div class="pk"><img src="assets/opt/p-superamino.webp" alt="Super Amino Nano" /></div><div class="sh"></div>
+  <h2 class="nm">Super Amino Nano</h2><div class="th">ซุปเปอร์ อะมิโน นาโน • อะมิโน คีเลต 100% ถ่ายทอดเทคโนโลยีโดย สวทช.</div><div class="gl"></div>
+  <div class="tags"><span>นาโน + คีเลต</span><span>Green Industry</span><span>ISO 9001 / 14001</span></div>
+  <div class="crt"><img src="assets/opt/cert-agri.webp" alt="มาตรฐานและการรับรอง" /></div><div class="folio">28</div></section>
+      </div>
+      <div class="leaf" data-leaf="14">
+        <section class="page front pd" data-page="29"><div class="rh"><span>Product 10</span><b>Super Amino Nano</b></div>
+  <div class="in"><div class="eb">Product 10 — Details</div><div class="pn">Super Amino Nano</div>
+   <div class="imgs n2" style="--ih:135px"><img src="assets/opt/superamino-mist.webp" alt="" /><img src="assets/opt/superamino-nano.webp" alt="" /></div>
+   
+   <div class="sec">ส่วนประกอบสำคัญ <small>Amino Chelate</small></div>
+   <ul class="ing c2"><li><div><b>แคลเซียม (Ca)</b></div><em>3%</em></li><li><div><b>แมกนีเซียม (Mg)</b></div><em>2%</em></li><li><div><b>เหล็ก (Fe)</b></div><em>2%</em></li><li><div><b>สังกะสี (Zn)</b></div><em>1%</em></li><li><div><b>โบรอน (B)</b></div><em>0.1%</em></li><li><div><b>Amino Chelate</b><span>นาโน = เข้าสู่พืชได้ทันที • คีเลต = เกราะป้องกันธาตุอาหาร</span></div></li></ul>
+   <div class="sec">คุณสมบัติ</div>
+   <div class="bn"><div><i>01</i><div><b>พัฒนารากและใบ ทำให้ต้นสมบูรณ์</b></div></div><div><i>02</i><div><b>ส่งเสริมการแตกตาดอก ดอกติดได้เร็วขึ้น</b></div></div><div><i>03</i><div><b>ฟื้นฟูสภาพต้นหลังเก็บเกี่ยว</b></div></div><div><i>04</i><div><b>ส่งเสริมจุลินทรีย์รอบรากพืช</b></div></div><div><i>05</i><div><b>เก็บรักษาความชื้น ช่วยให้พืชทนแล้ง</b></div></div><div><i>06</i><div><b>ช่วยล้างสารเคมีในดิน ฟื้นฟูดินเสีย</b></div></div></div>
+   <div class="use"><b>วิธีใช้</b> 15–20 ซีซี ต่อน้ำ 20 ลิตร ฉีดพ่นทางใบ ดอก ทรงพุ่ม หรือราดโคนต้น ทุก 7–10 วัน ควรใช้ช่วงเช้าหรือหลัง 5 โมงเย็น ใช้ร่วมกับปุ๋ยทางใบ ฮอร์โมน และธาตุอาหารเสริมได้</div>
+   <svg class="art" viewBox="0 0 503 92" aria-hidden="true"><path d="M0 50 C21.0 50.0 21.0 36.0 41.9 36.0 C83.8 36.0 83.8 54.0 125.8 54.0 C167.7 54.0 167.7 36.0 209.6 36.0 C251.5 36.0 251.5 54.0 293.4 54.0 C335.3 54.0 335.3 36.0 377.2 36.0 C419.2 36.0 419.2 54.0 461.1 54.0 C482.0 54.0 482.0 40.0 503 40.0" fill="none" stroke="#c9a63c" stroke-width="1.2" stroke-dasharray="1 5" stroke-linecap="round"/><circle cx="83.8" cy="23.0" r="1.8" fill="#c9a63c" stroke="none"/><circle cx="167.7" cy="63.0" r="1.8" fill="#c9a63c" stroke="none"/><circle cx="251.5" cy="23.0" r="1.8" fill="#c9a63c" stroke="none"/><circle cx="335.3" cy="63.0" r="1.8" fill="#c9a63c" stroke="none"/><circle cx="419.2" cy="23.0" r="1.8" fill="#c9a63c" stroke="none"/><g stroke="#3b0f54" stroke-width="1.35" fill="none" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(41.9 36)"><circle r="25" fill="#fff" stroke="none"/><g><circle cx="-10" cy="-8" r="5"/><circle cx="6" cy="-10" r="3"/><circle cx="12" cy="2" r="4"/><circle cx="-2" cy="4" r="3"/><circle cx="-12" cy="10" r="2.5"/><circle cx="6" cy="13" r="2.5"/></g></g><g transform="translate(125.8 54)"><circle r="25" fill="#fff" stroke="none"/><g><circle r="3"/><ellipse rx="18" ry="7" transform="rotate(30)"/><ellipse rx="18" ry="7" transform="rotate(-30)"/><ellipse rx="18" ry="7" transform="rotate(90)"/></g></g><g transform="translate(209.6 36)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M-5-17h10M-4-17v11l-11 19a2.5 2.5 0 0 0 2.2 3.8h25.6a2.5 2.5 0 0 0 2.2-3.8l-11-19v-11"/><path d="M-10 6h20"/><circle cx="-2" cy="11" r="1.3"/><circle cx="4" cy="9" r="1.3"/></g></g><g transform="translate(293.4 54)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M-12-6h10v22h-10zM-10-6v-5h6v5M-4-10h8l2-4"/><path d="M10-12l6-3M10-8h7M10-4l6 3"/></g></g><g transform="translate(377.2 36)"><circle r="25" fill="#fff" stroke="none"/><g><path d="M-14 14c0-18 10-28 28-28c0 18-10 28-28 28z"/><path d="M-14 14l18-18M-4 4h8M-4 4v-8"/></g></g><g transform="translate(461.1 54)"><circle r="25" fill="#fff" stroke="none"/><g><circle r="15"/><path d="M-15 0h30M0-15c7 5 7 25 0 30c-7-5-7-25 0-30z"/></g></g></g></svg>
+  </div><div class="folio">29</div></section>
+        <section class="page back gal" data-page="30"><div class="rh"><b>SPR99 WORLD</b><span>Activities</span></div><div class="in"><div class="eb">Our Activities</div><h2 class="h">ประมวลภาพ<i>กิจกรรม</i></h2><div class="rule"></div><p class="lead">งานประชุม อบรม มหกรรม และกิจกรรมเพื่อสังคมของครอบครัว SPR99</p><div class="gg c4"><figure><img src="assets/opt/ev-1.webp" alt="EXPO 2026" /><figcaption>EXPO 2026<span>จ.นราธิวาส</span></figcaption></figure><figure><img src="assets/opt/ev-4.webp" alt="Opportunity VIP" /><figcaption>Opportunity VIP<span>22 ก.พ. 2569</span></figcaption></figure><figure><img src="assets/opt/ev-6.webp" alt="One Day Success" /><figcaption>One Day Success<span>29 มีนาคม</span></figcaption></figure><figure><img src="assets/opt/ev-8.webp" alt="Success" /><figcaption>Success<span>29 ส.ค. 2569</span></figcaption></figure><figure><img src="assets/opt/ev-9.webp" alt="The Power to Success" /><figcaption>The Power to Success</figcaption></figure><figure><img src="assets/opt/ev-10.webp" alt="The Power of SPR99" /><figcaption>The Power of SPR99</figcaption></figure><figure><img src="assets/opt/ev-2.webp" alt="Go To President" /><figcaption>Go To President</figcaption></figure><figure><img src="assets/opt/ev-15.webp" alt="1st Anniversary" /><figcaption>1st Anniversary</figcaption></figure><figure><img src="assets/opt/ev-7.webp" alt="2nd Anniversary" /><figcaption>2nd Anniversary</figcaption></figure><figure><img src="assets/opt/ev-17.webp" alt="มหกรรมการเกษตร" /><figcaption>มหกรรมการเกษตร</figcaption></figure><figure><img src="assets/opt/ev-11.webp" alt="Run for Love 2025" /><figcaption>Run for Love 2025</figcaption></figure><figure><img src="assets/opt/ev-24.webp" alt="SPR99 เติมความสุข" /><figcaption>SPR99 เติมความสุข<span>กิจกรรมเพื่อสังคม</span></figcaption></figure></div></div><div class="folio">30</div></section>
+      </div>
+      <div class="leaf" data-leaf="15">
+        <section class="page front gal" data-page="31"><div class="rh"><span>Travel</span><b>SPR99 WORLD</b></div><div class="in"><div class="eb">SPR99 Travel</div><h2 class="h">ท่องเที่ยว<i>กับ SPR99</i></h2><div class="rule"></div><p class="lead">ทริปท่องเที่ยวและการเดินทางของครอบครัว SPR99</p><div class="gg c3"><figure><img src="assets/opt/ev-0.webp" alt="ลังกาวี" /><figcaption>ลังกาวี</figcaption></figure><figure><img src="assets/opt/ev-21.webp" alt="ล่องเรือยอร์ช" /><figcaption>ล่องเรือยอร์ช<span>11–12 ก.ค. 2569</span></figcaption></figure><figure><img src="assets/opt/ev-20.webp" alt="ล่องเรือแม่น้ำเจ้าพระยา" /><figcaption>ล่องเรือแม่น้ำเจ้าพระยา</figcaption></figure><figure><img src="assets/opt/ev-12.webp" alt="กินปู" /><figcaption>กินปู<span>มีนาคม 2569</span></figcaption></figure><figure><img src="assets/opt/ev-22.webp" alt="อุมเราะห์ 2569" /><figcaption>อุมเราะห์ 2569</figcaption></figure><figure><img src="assets/opt/ev-23.webp" alt="อุมเราะห์" /><figcaption>อุมเราะห์</figcaption></figure></div></div><div class="folio">31</div></section>
+        <section class="page back ru" data-page="32"><div class="rh"><b>SPR99 WORLD</b><span>Real Results</span></div><div class="in"><div class="eb">From Real Users</div><h2 class="h">ผลลัพธ์<i>จากผู้ใช้จริง</i></h2><div class="rule"></div><p class="lead">ภาพจากเกษตรกรผู้ใช้ผลิตภัณฑ์ SPR99 ในหลายพื้นที่</p><div class="cp"><i>01</i><b>ข้าวปีนี้ 2569</b><span>จ.สุรินทร์</span></div><div class="row"><img src="assets/opt/res-59.webp" alt="" style="width:171.0px;height:128.3px" /><img src="assets/opt/res-60.webp" alt="" style="width:171.0px;height:128.3px" /><img src="assets/opt/res-61.webp" alt="" style="width:171.0px;height:128.3px" /></div><div class="row"><img src="assets/opt/res-57.webp" alt="" style="width:106.3px;height:141.8px" /><img src="assets/opt/res-58.webp" alt="" style="width:106.3px;height:141.8px" /><img src="assets/opt/res-78.webp" alt="" style="width:106.3px;height:141.8px" /><img src="assets/opt/res-80.webp" alt="" style="width:189.0px;height:141.8px" /></div><div class="cp"><i>02</i><b>มันสำปะหลัง ผ่าแล้ง 7 เดือน</b></div><div class="row"><img src="assets/opt/res-62.webp" alt="" style="width:100.6px;height:133.7px" /><img src="assets/opt/res-63.webp" alt="" style="width:100.6px;height:133.7px" /><img src="assets/opt/res-64.webp" alt="" style="width:100.6px;height:133.7px" /><img src="assets/opt/res-65.webp" alt="" style="width:100.6px;height:133.7px" /><img src="assets/opt/res-66.webp" alt="" style="width:100.6px;height:133.7px" /></div></div><div class="folio">32</div></section>
+      </div>
+      <div class="leaf" data-leaf="16">
+        <section class="page front ru" data-page="33"><div class="rh"><span>Real Results</span><b>SPR99 WORLD</b></div><div class="in"><div class="cp"><i>03</i><b>อ้อยตอ 9</b></div><div class="row"><img src="assets/opt/res-68.webp" alt="" style="width:127.0px;height:169.3px" /><img src="assets/opt/res-69.webp" alt="" style="width:127.0px;height:169.3px" /><img src="assets/opt/res-70.webp" alt="" style="width:127.0px;height:169.3px" /><img src="assets/opt/res-71.webp" alt="" style="width:127.0px;height:169.3px" /></div><div class="cp"><i>04</i><b>อ้อยอายุ 2 เดือน ถึงเก็บเกี่ยว</b></div><div class="row"><img src="assets/opt/res-93.webp" alt="" style="width:288.8px;height:162.6px" /><img src="assets/opt/res-94.webp" alt="" style="width:101.8px;height:162.6px" /><img src="assets/opt/res-95.webp" alt="" style="width:122.4px;height:162.6px" /></div><div class="cp"><i>05</i><b>ไร่ข้าวโพด</b><span>เสิงสาง</span></div><div class="row"><img src="assets/opt/res-76.webp" alt="" style="width:118.5px;height:157.5px" /><img src="assets/opt/res-77.webp" alt="" style="width:118.5px;height:157.5px" /><img src="assets/opt/res-86.webp" alt="" style="width:88.5px;height:157.5px" /><img src="assets/opt/res-88.webp" alt="" style="width:88.7px;height:157.5px" /><img src="assets/opt/res-89.webp" alt="" style="width:88.7px;height:157.5px" /></div></div><div class="folio">33</div></section>
+        <section class="page back ru" data-page="34"><div class="rh"><b>SPR99 WORLD</b><span>Real Results</span></div><div class="in"><div class="cp"><i>06</i><b>ทุเรียน จาก 30 ลูก สู่ 1,600 ลูก</b><span>อ.เสิงสาง จ.นครราชสีมา</span></div><div class="row"><img src="assets/opt/res-96.webp" alt="" style="width:171.0px;height:128.3px" /><img src="assets/opt/res-97.webp" alt="" style="width:171.0px;height:128.3px" /><img src="assets/opt/res-98.webp" alt="" style="width:171.0px;height:128.3px" /></div><div class="row"><img src="assets/opt/res-99.webp" alt="" style="width:205.1px;height:115.7px" /><img src="assets/opt/res-100.webp" alt="" style="width:153.5px;height:115.7px" /><img src="assets/opt/res-101.webp" alt="" style="width:154.3px;height:115.7px" /></div><div class="cp"><i>07</i><b>ทุเรียน จาก 200 ลูก สู่ 2,400 ลูก</b><span>อ.เสิงสาง จ.นครราชสีมา</span></div><div class="row"><img src="assets/opt/res-102.webp" alt="" style="width:170.5px;height:128.3px" /><img src="assets/opt/res-103.webp" alt="" style="width:171.4px;height:128.3px" /><img src="assets/opt/res-104.webp" alt="" style="width:171.1px;height:128.3px" /></div><div class="row"><img src="assets/opt/res-105.webp" alt="" style="width:170.4px;height:128.7px" /><img src="assets/opt/res-106.webp" alt="" style="width:171.6px;height:128.7px" /><img src="assets/opt/res-107.webp" alt="" style="width:171.0px;height:128.7px" /></div></div><div class="folio">34</div></section>
+      </div>
+      <div class="leaf" data-leaf="17">
+        <section class="page front ru" data-page="35"><div class="rh"><span>Real Results</span><b>SPR99 WORLD</b></div><div class="in"><div class="cp"><i>08</i><b>จากสวนที่เคยถูกน้ำท่วม 1,700 ลูก สู่ 2,400 ลูก</b></div><div class="row"><img src="assets/opt/res-67.webp" alt="" style="width:278.1px;height:156.6px" /><img src="assets/opt/res-112.webp" alt="" style="width:117.5px;height:156.6px" /><img src="assets/opt/res-109.webp" alt="" style="width:117.5px;height:156.6px" /></div><div class="cp"><i>09</i><b>จากสวนน้ำท่วม สู่ผลผลิตเกินคาด</b><span>อ.ปะคำ จ.บุรีรัมย์</span></div><div class="row"><img src="assets/opt/res-108.webp" alt="" style="width:171.0px;height:128.3px" /><img src="assets/opt/res-110.webp" alt="" style="width:171.0px;height:128.3px" /><img src="assets/opt/res-111.webp" alt="" style="width:171.0px;height:128.3px" /></div><div class="cp"><i>10</i><b>มันเทศ 7 ไร่ 42 ตัน • แปลงผัก</b></div><div class="row"><img src="assets/opt/res-91.webp" alt="" style="width:57.7px;height:91.6px" /><img src="assets/opt/res-90.webp" alt="" style="width:51.4px;height:91.6px" /><img src="assets/opt/res-75.webp" alt="" style="width:68.7px;height:91.6px" /><img src="assets/opt/res-73.webp" alt="" style="width:162.6px;height:91.6px" /><img src="assets/opt/res-72.webp" alt="" style="width:162.6px;height:91.6px" /></div><div class="end">SUPPORT PEOPLE RICH</div></div><div class="folio">35</div></section>
+        <section class="page back dark ct" data-page="36"><img class="wm" src="assets/opt/logo-main.webp" alt="" style="right:-170px;bottom:110px;width:560px" />
+  <div class="in"><div class="lock"><img src="assets/opt/logo-main.webp" alt="SPR99 Logo" /><div><b>SPR99 WORLD</b><small>บริษัท เอสพีอาร์ 99 จำกัด (SPR 99 CO., LTD.)</small></div></div>
+   <div class="eb" style="margin-top:42px">Contact Us</div><h2 class="h">ติดต่อเรา</h2><div class="rule"></div>
+   <div class="crow"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div><small>ที่อยู่สำนักงานใหญ่</small><div>1/65 - 1/66 ชุมชนหนองโพรง ถนนโชคชัย-เดชอุดม ตำบลถนนหัก อำเภอนางรอง จังหวัดบุรีรัมย์ 31110</div></div></div>
+   <div class="crow"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div><div><small>เบอร์โทรศัพท์</small><div>092-429-8296</div></div></div>
+   <div class="crow"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><div><small>อีเมล &amp; เว็บไซต์</small><div>spr99thailand@gmail.com • www.spr99world.com</div></div></div>
+   <div class="qr"><img src="assets/opt/qr-line.png" alt="QR Code Line Official @434ycbrk" /><div><b>LINE Official: @434ycbrk</b><p>สแกนเพื่อสอบถามข้อมูลสินค้า โปรโมชัน หรือสมัครเป็นพาร์ทเนอร์ทางธุรกิจกับ SPR99 WORLD</p></div></div>
+   <div class="slog">Support People Rich<small>ส่งเสริมสนับสนุนผู้คนให้ร่ำรวย อย่างยั่งยืน อย่างมีความสุข</small></div></div><div class="folio">36</div></section>
+      </div>
+    </div>
+    </div>
+    <button class="nav next no-print" id="btnNext" aria-label="หน้าถัดไป"><svg viewBox="0 0 34 60" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l16 24-16 24"/></svg></button>
+    <nav class="panel toc no-print" id="toc"><h3>สารบัญ</h3><a data-goto="1"><span>หน้าปก</span><i>1</i></a><a data-goto="3"><span>วิสัยทัศน์</span><i>3</i></a><a data-goto="4"><span>เกี่ยวกับเรา</span><i>4</i></a><a data-goto="5"><span>คณะผู้บริหาร</span><i>5</i></a><a data-goto="6"><span>รางวัลแห่งความสำเร็จ</span><i>6</i></a><a data-goto="7"><span>NO.1 SYSTEM</span><i>7</i></a><a data-goto="8"><span>นวัตกรรมอาหารเสริม</span><i>8</i></a><a data-goto="9"><span>เทคโนโลยี FIR</span><i>9</i></a><a data-goto="10" class=sub><span>Lively Phyto Telo Gena</span><i>10</i></a><a data-goto="12" class=sub><span>Love Colla</span><i>12</i></a><a data-goto="14" class=sub><span>Love For Lady</span><i>14</i></a><a data-goto="16" class=sub><span>Lover Coffee 39 in 1</span><i>16</i></a><a data-goto="18" class=sub><span>2X</span><i>18</i></a><a data-goto="20" class=sub><span>MIDAS-888</span><i>20</i></a><a data-goto="22" class=sub><span>MIDAS AMINO</span><i>22</i></a><a data-goto="24" class=sub><span>MIDAS CHITOSAN+</span><i>24</i></a><a data-goto="26" class=sub><span>Power Turbo Plus+</span><i>26</i></a><a data-goto="28" class=sub><span>Super Amino Nano</span><i>28</i></a><a data-goto="30"><span>ประมวลภาพกิจกรรม</span><i>30</i></a><a data-goto="31"><span>ท่องเที่ยวกับ SPR99</span><i>31</i></a><a data-goto="32"><span>ผลลัพธ์จากผู้ใช้จริง</span><i>32</i></a><a data-goto="36"><span>ติดต่อเรา</span><i>36</i></a></nav>
+    <div class="panel thumbs no-print" id="thumbs"></div>
+    <div class="toast no-print" id="toast"></div>
+  </main>
+  <footer class="bottombar no-print">
+    <div class="tg">
+      <button class="ib" id="bZoom" data-tip="ซูมเข้า / ออก" aria-label="ซูมเข้า / ออก"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 11h5M11 8.5v5"/></svg></button>
+      <button class="ib" id="bThumbs" data-tip="ภาพย่อทุกหน้า" aria-label="ภาพย่อทุกหน้า"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg></button>
+      <button class="ib" id="bToc" data-tip="สารบัญ" aria-label="สารบัญ"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r=".8"/><circle cx="4.5" cy="12" r=".8"/><circle cx="4.5" cy="18" r=".8"/></svg></button>
+      <button class="ib hide-s" id="bAuto" data-tip="เล่นอัตโนมัติ" aria-label="เล่นอัตโนมัติ"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M10 8.5v7l6-3.5z"/></svg></button>
+      <button class="ib on hide-s" id="bSound" data-tip="เสียงพลิกหน้า" aria-label="เสียงพลิกหน้า"><svg viewBox="0 0 24 24"><path d="M5 9.5v5h3.5L13 18V6L8.5 9.5z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
+    </div>
+    <div class="tg c">
+      <button class="ib hide-s" id="bFirst" data-tip="หน้าแรก" aria-label="หน้าแรก"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 12H9m0 0l4.5-4.5M9 12l4.5 4.5"/></svg></button>
+      <button class="ib" id="bPrev" data-tip="ก่อนหน้า" aria-label="ก่อนหน้า"><svg viewBox="0 0 24 24"><path d="M19 12H6m0 0l5-5m-5 5l5 5"/></svg></button>
+      <label class="pagebox"><input id="pageInput" value="1" inputmode="numeric" aria-label="เลขหน้า" /><span>/ 36</span></label>
+      <button class="ib" id="bNext" data-tip="ถัดไป" aria-label="ถัดไป"><svg viewBox="0 0 24 24"><path d="M5 12h13m0 0l-5-5m5 5l-5 5"/></svg></button>
+      <button class="ib hide-s" id="bLast" data-tip="หน้าสุดท้าย" aria-label="หน้าสุดท้าย"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 12h10m0 0l-4.5-4.5M15 12l-4.5 4.5"/></svg></button>
+    </div>
+    <div class="tg r">
+      <button class="ib" id="bShare" data-tip="แชร์ลิงก์" aria-label="แชร์ลิงก์"><svg viewBox="0 0 24 24"><path d="M12 15V4m0 0L8 8m4-4l4 4M6 12v7h12v-7"/></svg></button>
+      <button class="ib hide-s" id="bPrint" data-tip="พิมพ์ / บันทึก PDF" aria-label="พิมพ์ / บันทึก PDF"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></svg></button>
+      <button class="ib" id="bFull" data-tip="เต็มจอ" aria-label="เต็มจอ"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+  </footer>
+  <script>
+(function(){
+  const PW=595, PH=842, N=36;
+  const $=id=>document.getElementById(id);
+  const stage=$('stage'), scaler=$('scaler'), book=$('book');
+  const leaves=[...document.querySelectorAll('.leaf')];
+  const L=leaves.length;
+  let page=1, single=false, base=1, zoom=1, panX=0, panY=0, sound=true, auto=null, busy=0;
+
+  /* ---------- layout ---------- */
+  function fit(){
+    const w=stage.clientWidth, h=stage.clientHeight;
+    single = w < h*1.15; stage.classList.toggle('single',single);
+    const padX = single ? 24 : 120, padY = 36;
+    base = Math.min((w-padX)/(single?PW:PW*2), (h-padY)/PH);
+    apply(false);
+  }
+  function flippedCount(){ return Math.floor(page/2); }
+  function shift(){
+    if(single) return (page%2 ? -PW/2 : PW/2);
+    if(page<=1) return -PW/2;
+    if(page>=N) return PW/2;
+    return 0;
+  }
+  function apply(animate){
+    scaler.style.transform=`translate(${panX}px,${panY}px) scale(${base*zoom})`;
+    book.style.transition = animate===false ? 'none' : '';
+    book.style.transform=`translateX(${shift()}px)`;
+    const f=flippedCount();
+    book.classList.toggle('has-l', f>0 && !(single && page%2));
+    book.classList.toggle('has-r', f<L && !(single && page%2===0));
+    $('pageInput').value = single||page<=1||page>=N ? page : (page%2? (page-1)+'-'+page : page+'-'+(page+1));
+    $('btnPrev').disabled = page<=1; $('btnNext').disabled = page>=N;
+    document.querySelectorAll('.thumb').forEach(t=>t.classList.toggle('cur', +t.dataset.f===f));
+    if(animate===false) void book.offsetWidth, book.style.transition='';
+  }
+  function setLeaves(animate){
+    const f=flippedCount();
+    leaves.forEach((lf,i)=>{
+      const want=i<f, is=lf.classList.contains('flipped');
+      if(want!==is){
+        if(animate){
+          busy++; lf.classList.add('turning'); lf.style.zIndex=100+ (want? i : L-i);
+          const done=()=>{ if(!lf.classList.contains('turning')) return; lf.classList.remove('turning'); lf.style.zIndex= want? i+1 : L-i; busy--; };
+          lf.addEventListener('transitionend', e=>{ if(e.target===lf) done(); }, {once:true});
+          setTimeout(done, 1100);
+        } else { lf.style.transition='none'; lf.style.zIndex= want? i+1 : L-i; }
+        lf.classList.toggle('flipped', want);
+        if(!animate){ void lf.offsetWidth; lf.style.transition=''; }
+      } else if(!lf.classList.contains('turning')) lf.style.zIndex= is? i+1 : L-i;
+    });
+  }
+  function go(p, animate=true){
+    p=Math.max(1,Math.min(N,p|0)); if(!p) return;
+    if(!single && p>1 && p<N) p -= p%2;           // spreads start on the even (left) page
+    const changed = Math.floor(p/2)!==flippedCount();
+    page=p;
+    if(zoom!==1){ zoom=1; panX=panY=0; stage.classList.remove('zoomed'); $('bZoom').classList.remove('on'); }
+    setLeaves(animate); apply(animate);
+    if(changed && animate) flipSound();
+    try{ history.replaceState(null,'','#p='+page); }catch(e){}
+  }
+  function next(){ if(page>=N) return stopAuto(); go(single? page+1 : (page<=1? 2 : page+2)); }
+  function prev(){ if(page<=1) return; go(single? page-1 : (page>=N? N-2 : page-2)); }
+
+  /* ---------- sound (synthesised paper swoosh) ---------- */
+  let ac=null;
+  function flipSound(){
+    if(!sound) return;
+    try{
+      ac = ac || new (window.AudioContext||window.webkitAudioContext)();
+      const dur=.42, buf=ac.createBuffer(1, ac.sampleRate*dur, ac.sampleRate), d=buf.getChannelData(0);
+      for(let i=0;i<d.length;i++){ const t=i/d.length; d[i]=(Math.random()*2-1)*Math.pow(Math.sin(Math.PI*t),2.2); }
+      const src=ac.createBufferSource(); src.buffer=buf;
+      const bp=ac.createBiquadFilter(); bp.type='bandpass'; bp.Q.value=.8;
+      bp.frequency.setValueAtTime(900, ac.currentTime); bp.frequency.exponentialRampToValueAtTime(3800, ac.currentTime+dur);
+      const g=ac.createGain(); g.gain.value=.16;
+      src.connect(bp).connect(g).connect(ac.destination); src.start();
+    }catch(e){}
+  }
+
+  /* ---------- panels ---------- */
+  function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),2000); }
+  function buildThumbs(){
+    const box=$('thumbs'); if(box.childElementCount) return;
+    const pages=[...document.querySelectorAll('.leaf .page')].sort((a,b)=>a.dataset.page-b.dataset.page);
+    const groups=[[1]]; for(let p=2;p<N;p+=2) groups.push([p,p+1]); groups.push([N]);
+    groups.forEach(g=>{
+      const t=document.createElement('div'); t.className='thumb'; t.dataset.f=Math.floor(g[0]/2); t.dataset.goto=g[0];
+      const tw=document.createElement('div'); tw.className='tw';
+      g.forEach(p=>{ const tp=document.createElement('div'); tp.className='tp'; const c=pages[p-1].cloneNode(true);
+        c.classList.remove('front','back'); c.removeAttribute('data-page'); c.querySelectorAll('[data-goto]').forEach(x=>x.removeAttribute('data-goto')); tp.appendChild(c); tw.appendChild(tp); });
+      t.appendChild(tw); const em=document.createElement('em'); em.textContent=g.join('-'); t.appendChild(em); box.appendChild(t);
+    });
+    apply();
+  }
+  function togglePanel(id, btn){
+    const el=$(id), open=!el.classList.contains('open');
+    if(id==='thumbs' && open) buildThumbs();
+    el.classList.toggle('open', open); $(btn).classList.toggle('on', open);
+  }
+  function closePanels(){ ['toc','thumbs'].forEach(i=>$(i).classList.remove('open')); $('bToc').classList.remove('on'); $('bThumbs').classList.remove('on'); }
+  function stopAuto(){ if(auto){ clearInterval(auto); auto=null; $('bAuto').classList.remove('on'); } }
+
+  /* ---------- controls ---------- */
+  $('btnNext').onclick=$('bNext').onclick=()=>{ stopAuto(); next(); };
+  $('btnPrev').onclick=$('bPrev').onclick=()=>{ stopAuto(); prev(); };
+  $('bFirst').onclick=()=>go(1); $('bLast').onclick=()=>go(N);
+  $('bThumbs').onclick=()=>togglePanel('thumbs','bThumbs');
+  $('bToc').onclick=()=>togglePanel('toc','bToc');
+  $('bSound').onclick=()=>{ sound=!sound; $('bSound').classList.toggle('on',sound); toast(sound?'เปิดเสียงพลิกหน้า':'ปิดเสียงพลิกหน้า'); };
+  $('bAuto').onclick=()=>{ if(auto) return stopAuto(); if(page>=N) go(1); auto=setInterval(next,4500); $('bAuto').classList.add('on'); toast('เล่นอัตโนมัติ'); };
+  $('bZoom').onclick=()=>setZoom(zoom===1?1.8:1);
+  $('btnPdf').onclick=$('bPrint').onclick=()=>window.print();
+  $('bFull').onclick=()=>{ if(!document.fullscreenElement) document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); else document.exitFullscreen(); };
+  $('bShare').onclick=async()=>{
+    const url=location.href, data={title:document.title,url};
+    try{ if(navigator.share && /^https?:/.test(url)) return await navigator.share(data); await navigator.clipboard.writeText(url); toast('คัดลอกลิงก์แล้ว'); }
+    catch(e){ toast('คัดลอกลิงก์ไม่สำเร็จ'); }
+  };
+  $('pageInput').addEventListener('focus',e=>e.target.select());
+  $('pageInput').addEventListener('keydown',e=>{ if(e.key==='Enter'){ go(parseInt(e.target.value,10)||page); e.target.blur(); } e.stopPropagation(); });
+  $('pageInput').addEventListener('blur',()=>apply());
+  function setZoom(z){ zoom=z; panX=panY=0; stage.classList.toggle('zoomed',z!==1); $('bZoom').classList.toggle('on',z!==1); apply(); }
+
+  document.addEventListener('click',e=>{
+    const g=e.target.closest('[data-goto]');
+    if(g){ stopAuto(); go(+g.dataset.goto); if(g.closest('.panel')) closePanels(); }
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){ e.preventDefault(); stopAuto(); next(); }
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); stopAuto(); prev(); }
+    else if(e.key==='Home') go(1); else if(e.key==='End') go(N);
+    else if(e.key==='Escape'){ closePanels(); if(zoom!==1) setZoom(1); }
+  });
+
+  /* pointer: swipe / page-edge click to flip, drag to pan when zoomed, double-click to zoom */
+  let down=null, moved=false;
+  stage.addEventListener('pointerdown',e=>{
+    if(e.target.closest('button,.panel,[data-goto],a,input')) return;
+    down={x:e.clientX,y:e.clientY,px:panX,py:panY}; moved=false; stage.classList.add('drag');
+  });
+  window.addEventListener('pointermove',e=>{
+    if(!down) return; const dx=e.clientX-down.x, dy=e.clientY-down.y;
+    if(Math.abs(dx)+Math.abs(dy)>6) moved=true;
+    if(zoom!==1){ panX=down.px+dx; panY=down.py+dy; scaler.style.transform=`translate(${panX}px,${panY}px) scale(${base*zoom})`; }
+  });
+  window.addEventListener('pointerup',e=>{
+    if(!down) return; const dx=e.clientX-down.x, dy=e.clientY-down.y; const d=down; down=null; stage.classList.remove('drag');
+    if(zoom!==1) return;
+    if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.3){ stopAuto(); dx<0?next():prev(); return; }
+    if(moved) return;
+    if($('toc').classList.contains('open')||$('thumbs').classList.contains('open')){ closePanels(); return; }
+    const pg=e.target.closest&&e.target.closest('.leaf .page'); if(!pg) return;
+    const r=pg.getBoundingClientRect(), fx=(e.clientX-r.left)/r.width, right=pg.classList.contains('front');
+    if(right && fx>.62){ stopAuto(); next(); } else if(!right && fx<.38){ stopAuto(); prev(); }
+  });
+  stage.addEventListener('dblclick',e=>{ if(e.target.closest('button,.panel')) return; setZoom(zoom===1?1.8:1); });
+  window.addEventListener('resize',fit);
+  window.addEventListener('beforeprint',closePanels);
+
+  /* ---------- init ---------- */
+  const m=/p=(\d+)/.exec(location.hash);
+  fit(); setLeaves(false); go(m?+m[1]:1,false);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
+})();
+
+  </script>
+</body>
+</html>
